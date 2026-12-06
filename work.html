@@ -13,8 +13,8 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Email marketing portfolio: Klaviyo campaigns and flows | FromSendr">
   <meta property="og:description" content="Email campaigns and flows designed by FromSendr, from product launches to win-backs. Open any email to read it in full.">
-  <link rel="canonical" href="https://fromsendr.com/work.html">
-  <meta property="og:url" content="https://fromsendr.com/work.html">
+  <link rel="canonical" href="https://fromsendr.com/work">
+  <meta property="og:url" content="https://fromsendr.com/work">
   <meta property="og:image" content="https://fromsendr.com/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,7 +36,7 @@
 
   <!-- ========== NAV (same as index.html) ========== -->
   <!-- md+: only the logo shows by default; hovering it (or tapping, on touch) drops the nav panel down. Phones: a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
-  <a href="index.html" class="site-logo" aria-label="FromSendr home">
+  <a href="/" class="site-logo" aria-label="FromSendr home">
     <!-- The full wordmark, clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
     <span class="site-logo-mark"><img src="images/wordmark-platinum-nav.png" alt=""></span>
   </a>
@@ -45,14 +45,14 @@
     <span class="site-menu-icon" aria-hidden="true"></span>
   </button>
   <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold uppercase" aria-label="Main navigation">
-    <a href="index.html" class="nav-link">Home</a>
-    <a href="work.html" class="nav-link-selected">Work</a>
-    <a href="about.html" class="nav-link">About</a>
+    <a href="/" class="nav-link">Home</a>
+    <a href="/work" class="nav-link-selected">Work</a>
+    <a href="/about" class="nav-link">About</a>
     <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
-    <a href="index.html#contact" class="btn btn-sm md:hidden mt-2 w-full justify-center font-normal normal-case">Book a call</a>
+    <a href="/#contact" class="btn btn-sm md:hidden mt-2 w-full justify-center font-normal normal-case">Book a call</a>
   </nav>
   <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
-  <a href="index.html#contact" class="btn btn-sm site-cta hidden md:inline-flex">Book a call</a>
+  <a href="/#contact" class="btn btn-sm site-cta hidden md:inline-flex">Book a call</a>
 
   <main id="main">
   <!-- ========== INTRO ========== -->
@@ -186,7 +186,7 @@
       </article>
 
       <!-- Closing card: fills the last slot and points to the contact page -->
-      <a href="index.html#contact" class="group relative overflow-hidden flex flex-col justify-between min-h-[18rem] sm:h-[28rem] p-4 sm:p-8 bg-navy rounded-[1rem] text-paper">
+      <a href="/#contact" class="group relative overflow-hidden flex flex-col justify-between min-h-[18rem] sm:h-[28rem] p-4 sm:p-8 bg-navy rounded-[1rem] text-paper">
         <span class="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue/40 blur-3xl" aria-hidden="true"></span>
         <p class="relative text-xs uppercase tracking-[0.2em] text-silver">Next up</p>
         <div class="relative">
@@ -233,7 +233,7 @@
           <span class="flex -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-10 w-10 rounded-full object-cover grayscale ring-2 ring-navy"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-10 w-10 rounded-full object-cover grayscale ring-2 ring-navy"></span>
           <span class="text-sm text-paper/80 text-left">You'll speak to Jake or Tom <span class="whitespace-nowrap">(or both!)</span></span>
         </div>
-        <a href="index.html#contact" class="btn w-full max-w-md mt-6 md:mt-8 gap-4 md:gap-12">
+        <a href="/#contact" class="btn w-full max-w-md mt-6 md:mt-8 gap-4 md:gap-12">
           Book a strategy call
           <svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" class="btn-arrow">
             <path d="M1 8H43M43 8L36 1M43 8L36 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -272,17 +272,17 @@
       </div>
       <div class="flex justify-end gap-20">
         <div class="flex flex-col gap-4 text-xs text-right md:text-left md:text-sm">
-          <a href="index.html" class="footer-link">Home</a>
-          <a href="index.html#services" class="footer-link">Services</a>
-          <a href="work.html" class="footer-link">Work</a>
-          <a href="about.html" class="footer-link">About</a>
-          <a href="index.html#contact" class="footer-link">Contact</a>
+          <a href="/" class="footer-link">Home</a>
+          <a href="/#services" class="footer-link">Services</a>
+          <a href="/work" class="footer-link">Work</a>
+          <a href="/about" class="footer-link">About</a>
+          <a href="/#contact" class="footer-link">Contact</a>
         </div>
         <div class="hidden md:flex flex-col gap-4 text-xs md:text-sm">
-          <a href="index.html#faq" class="footer-link">FAQs</a>
-          <a href="index.html#statistics" class="footer-link">Email statistics</a>
-          <a href="index.html#process" class="footer-link">Our process</a>
-          <a href="index.html#booking" class="footer-link">Book a call</a>
+          <a href="/#faq" class="footer-link">FAQs</a>
+          <a href="/#statistics" class="footer-link">Email statistics</a>
+          <a href="/#process" class="footer-link">Our process</a>
+          <a href="/#booking" class="footer-link">Book a call</a>
         </div>
         <div class="hidden lg:flex flex-col gap-4 text-xs md:text-sm">
           <a href="https://www.instagram.com/fromsendr/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
@@ -291,7 +291,7 @@
     </div>
     <div class="h-[1px] bg-silver/20"></div>
     <div class="flex justify-between text-xs md:text-sm">
-      <span class="flex flex-wrap gap-x-3 md:gap-x-6 gap-y-2"><span>© 2026 FromSendr</span><a href="privacy.html" class="footer-link">Privacy policy</a><a href="terms.html" class="footer-link">Terms of use</a></span>
+      <span class="flex flex-wrap gap-x-3 md:gap-x-6 gap-y-2"><span>© 2026 FromSendr</span><a href="/privacy" class="footer-link">Privacy policy</a><a href="/terms" class="footer-link">Terms of use</a></span>
       <div class="flex gap-6">
         <a href="https://www.instagram.com/fromsendr/" target="_blank" rel="noopener noreferrer" class="footer-link" title="Instagram" aria-label="FromSendr on Instagram">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
