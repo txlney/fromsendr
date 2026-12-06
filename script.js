@@ -1,34 +1,47 @@
 // Site nav: on hover devices the panel is pure CSS (see .site-nav in styles.css).
-// Touch has no hover, so the first tap on the logo opens the panel instead of
-// navigating; a second tap follows the link, and tapping elsewhere closes it.
-// While open the page can't scroll (set on <html>, so it can't clash with the
-// work page modal's overflow-hidden lock on <body>).
+// Phones (below md) get a menu button that opens and closes it. Touch screens at
+// md+ have no hover or menu button, so there the first tap on the logo opens the
+// panel instead of navigating; a second tap follows the link. Tapping elsewhere
+// closes it. While open the page can't scroll (set on <html>, so it can't clash
+// with the work page modal's overflow-hidden lock on <body>).
 const siteLogo = document.querySelector(".site-logo");
 const siteNav = document.getElementById("site-nav");
+const menuToggle = document.querySelector(".site-menu-toggle");
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const isWide = window.matchMedia("(min-width: 768px)");
 
 const setNavOpen = (open) => {
     siteNav.classList.toggle("is-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 };
+
+menuToggle.addEventListener("click", () => {
+    setNavOpen(!siteNav.classList.contains("is-open"));
+});
 
 if (!canHover) {
     siteLogo.addEventListener("click", (event) => {
-        if (!siteNav.classList.contains("is-open")) {
+        if (isWide.matches && !siteNav.classList.contains("is-open")) {
             event.preventDefault();
             setNavOpen(true);
         }
     });
-    // Capture phase, so a tap on the dimmed page only closes the nav and
-    // doesn't also follow whatever link or button sits underneath it
-    document.addEventListener("click", (event) => {
-        if (!siteNav.classList.contains("is-open")) return;
-        if (siteLogo.contains(event.target) || siteNav.contains(event.target)) return;
-        event.preventDefault();
-        event.stopPropagation();
-        setNavOpen(false);
-    }, true);
 }
+
+// Capture phase, so a tap on the dimmed page only closes the nav and
+// doesn't also follow whatever link or button sits underneath it
+document.addEventListener("click", (event) => {
+    if (!siteNav.classList.contains("is-open")) return;
+    if ([siteLogo, siteNav, menuToggle].some((el) => el.contains(event.target))) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setNavOpen(false);
+}, true);
+
+// Leaving phone width with the menu open would leave the md+ panel dropped down
+isWide.addEventListener("change", () => setNavOpen(false));
 
 // In-page links (Services and Contact on the home page) don't load a new page,
 // so close the panel ourselves; blurring stops :focus-within holding it open
@@ -41,19 +54,39 @@ siteNav.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    const wasOpen = siteNav.classList.contains("is-open");
     setNavOpen(false);
     if (siteNav.contains(document.activeElement)) document.activeElement.blur();
+    // On phones, hand focus back to the menu button rather than dropping it to the page
+    if (wasOpen && !isWide.matches) menuToggle.focus();
 });
 
-// Process steps (index): each card's header is a disclosure button. Clicking, tapping or
-// Enter/Space toggles the description (mouse users also get it on hover, pure CSS)
-document.querySelectorAll(".process-step-button").forEach((button) => {
+// Process steps (index): from md, each card's header is a disclosure button. Clicking, tapping
+// or Enter/Space toggles the description (mouse users also get it on hover, pure CSS). Below md
+// every description is shown (styles.css), so the buttons report expanded and leave the tab order.
+const processButtons = document.querySelectorAll(".process-step-button");
+
+const syncProcessSteps = () => {
+    processButtons.forEach((button) => {
+        button.closest(".process-step").classList.remove("is-open");
+        button.setAttribute("aria-expanded", String(!isWide.matches));
+        button.tabIndex = isWide.matches ? 0 : -1;
+    });
+};
+
+processButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (!isWide.matches) return;
         const open = button.getAttribute("aria-expanded") !== "true";
         button.setAttribute("aria-expanded", String(open));
         button.closest(".process-step").classList.toggle("is-open", open);
     });
 });
+
+if (processButtons.length) {
+    syncProcessSteps();
+    isWide.addEventListener("change", syncProcessSteps);
+}
 
 const typewriter = document.getElementById("typewriter");
 

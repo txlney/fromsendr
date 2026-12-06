@@ -3,6 +3,11 @@
 // the pages, plus the scripts that add classes at runtime (e.g. work.js).
 module.exports = {
   content: ['./*.html', './script.js', './work.js'],
+  // hover: / group-hover: classes only apply on devices with a real hover (wrapped in
+  // @media (hover: hover) and (pointer: fine)), so a tap on a phone doesn't leave them stuck on
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
       colors: {

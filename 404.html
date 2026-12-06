@@ -22,17 +22,21 @@
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ========== NAV (same as index.html) ========== -->
-  <!-- Only the logo shows by default; hovering it (or tapping, on touch) drops the nav panel down. See .site-logo/.site-nav in styles.css -->
+  <!-- md+: only the logo shows by default; hovering it (or tapping, on touch) drops the nav panel down. Phones: a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
   <a href="/index.html" class="site-logo" aria-label="FromSendr home">
     <!-- The full wordmark, clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
     <span class="site-logo-mark"><img src="/images/wordmark-platinum-nav.png" alt=""></span>
   </a>
-  <nav id="site-nav" class="site-nav flex flex-col items-end gap-10 md:flex-row md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-sm font-bold uppercase" aria-label="Main navigation">
+  <!-- Phones only: opens and closes the nav (script.js) -->
+  <button type="button" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span class="site-menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold uppercase" aria-label="Main navigation">
     <a href="/index.html" class="nav-link">Home</a>
     <a href="/work.html" class="nav-link">Work</a>
     <a href="/about.html" class="nav-link">About</a>
-    <!-- Phones: a booking button at the bottom of the drawer (the fixed .site-cta below is md+ only) -->
-    <a href="/index.html#contact" class="btn btn-sm md:hidden mt-auto w-full justify-center font-normal normal-case">Book a call</a>
+    <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
+    <a href="/index.html#contact" class="btn btn-sm md:hidden mt-2 w-full justify-center font-normal normal-case">Book a call</a>
   </nav>
   <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
   <a href="/index.html#contact" class="btn btn-sm site-cta hidden md:inline-flex">Book a call</a>
@@ -41,8 +45,7 @@
   <!-- ========== 404 ========== -->
   <header class="px-6 md:px-10 pt-28 md:pt-32 pb-24">
     <div class="mx-auto max-w-3xl">
-    <p class="text-xs md:text-sm uppercase tracking-[0.2em] text-stone">404</p>
-    <h1 class="mt-5 md:mt-6 font-display text-4xl md:text-[2.75rem] leading-[1.08] text-navy">Page not <span class="font-semibold text-blue">found</span></h1>
+    <h1 class="font-display text-4xl md:text-[2.75rem] leading-[1.08] text-navy">Page not <span class="font-semibold text-blue">found</span></h1>
     <p class="mt-6 text-stone text-sm md:text-lg leading-relaxed">That page doesn't exist, or it's moved. Head back to the homepage, or have a look at our work.</p>
     <div class="mt-8 md:mt-10 flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
       <a href="/index.html" class="btn w-full sm:w-auto max-w-md">
