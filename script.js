@@ -61,6 +61,37 @@ document.addEventListener("keydown", (event) => {
     if (wasOpen && !isWide.matches) menuToggle.focus();
 });
 
+// The nav links use the same letter roll as the buttons below. Their HTML is just the plain
+// label, so build the two-copy .btn-roll-text markup here (without JS they simply don't roll).
+siteNav.querySelectorAll(".nav-link, .nav-link-selected").forEach((link) => {
+    const text = document.createElement("span");
+    text.className = "btn-roll-text";
+    const label = document.createElement("span");
+    label.textContent = link.textContent.trim();
+    const copy = label.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    text.append(label, copy);
+    link.replaceChildren(text);
+});
+
+// Text roll (.btn-roll-text in styles.css; buttons and nav links): wrap each letter of both label copies in its own
+// span, numbered with --i so the letters roll one after another. The aria-label keeps screen
+// readers reading the label as words rather than letter by letter.
+document.querySelectorAll(".btn-roll-text").forEach((text) => {
+    text.closest("a").setAttribute("aria-label", text.firstElementChild.textContent);
+    [...text.children].forEach((copy) => {
+        const chars = [...copy.textContent].map((letter, i) => {
+            const char = document.createElement("span");
+            char.className = "btn-roll-char";
+            char.style.setProperty("--i", i);
+            char.textContent = letter;
+            return char;
+        });
+        copy.replaceChildren(...chars);
+    });
+    text.classList.add("is-split");
+});
+
 // Process steps (index): from md, each card's header is a disclosure button. Clicking, tapping
 // or Enter/Space toggles the description (mouse users also get it on hover, pure CSS). Below md
 // every description is shown (styles.css), so the buttons report expanded and leave the tab order.

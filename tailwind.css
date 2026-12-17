@@ -1508,8 +1508,8 @@ video {
   font-size: 0.65rem;
 }
 
-.text-\[length\:min\(calc\(\(100vw_-_3\.5rem\)\/13\.2\)\2c 3rem\)\] {
-  font-size: min(calc((100vw - 3.5rem) / 13.2),3rem);
+.text-\[length\:min\(calc\(\(100vw_-_3\.5rem\)\/12\.35\)\2c 3rem\)\] {
+  font-size: min(calc((100vw - 3.5rem) / 12.35),3rem);
 }
 
 .text-base {
@@ -1535,10 +1535,6 @@ video {
 .text-xs {
   font-size: 0.75rem;
   line-height: 1rem;
-}
-
-.text-\[length\:min\(calc\(\(100vw_-_3\.5rem\)\/12\.35\)\2c 3rem\)\] {
-  font-size: min(calc((100vw - 3.5rem) / 12.35),3rem);
 }
 
 .font-bold {
@@ -2360,8 +2356,8 @@ video {
     font-size: 2.75rem;
   }
 
-  .md\:text-\[length\:min\(calc\(\(100vw_-_5\.5rem\)\/13\.2\)\2c 3rem\)\] {
-    font-size: min(calc((100vw - 5.5rem) / 13.2),3rem);
+  .md\:text-\[length\:min\(calc\(\(100vw_-_5\.5rem\)\/12\.35\)\2c 3rem\)\] {
+    font-size: min(calc((100vw - 5.5rem) / 12.35),3rem);
   }
 
   .md\:text-base {
@@ -2387,10 +2383,6 @@ video {
   .md\:text-xs {
     font-size: 0.75rem;
     line-height: 1rem;
-  }
-
-  .md\:text-\[length\:min\(calc\(\(100vw_-_5\.5rem\)\/12\.35\)\2c 3rem\)\] {
-    font-size: min(calc((100vw - 5.5rem) / 12.35),3rem);
   }
 
   .md\:leading-snug {

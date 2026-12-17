@@ -123,10 +123,10 @@
     <a href="/work" class="nav-link">Work</a>
     <a href="/about" class="nav-link">About</a>
     <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
-    <a href="#contact" class="btn btn-sm md:hidden mt-2 w-full justify-center font-normal normal-case">Book a call</a>
+    <a href="#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
   </nav>
   <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
-  <a href="#contact" class="btn btn-sm site-cta hidden md:inline-flex">Book a call</a>
+  <a href="#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
 
   <main id="main">
   <!-- The hero fills the first screen on md+ (.hero-full, see styles.css) -->
@@ -148,12 +148,9 @@
         <p class="mt-8 md:mt-10 text-stone text-base leading-relaxed md:text-lg max-w-xl mx-auto lg:mx-0">We'll go through your email setup with you, show you where revenue is slipping away, and what we'd fix first.</p>
         <!-- Phones stack button, reassurance line, link; from sm the button and link share a row with the line wrapped below (order classes) -->
         <div class="mt-8 md:mt-20 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-3">
-          <!-- .btn-roll (styles.css): on hover the arrow turns and the label rolls up to the aria-hidden copy -->
+          <!-- .btn-roll (styles.css): on hover the label rolls up to the aria-hidden copy -->
           <a href="#contact" class="btn btn-roll order-1 w-full sm:w-auto max-w-xs sm:max-w-none mx-auto sm:mx-0">
             <span class="btn-roll-text"><span>Book a call with us</span><span aria-hidden="true">Book a call with us</span></span>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="btn-roll-icon">
-              <path d="M2 8H14M14 8L9 3M14 8L9 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
           </a>
           <a href="/work" class="group order-3 sm:order-2 inline-flex items-center gap-2 py-2 text-sm md:text-base font-semibold text-navy">
             See our work
@@ -182,116 +179,8 @@
   </section>
   </div>
 
-  <!-- ========== STATISTICS ========== -->
-  <section id="statistics" class="mx-auto flex flex-col gap-12 md:gap-24 max-w-7xl px-6 md:px-10 pt-8 pb-12 md:py-24">
-    <div class="flex flex-col gap-8 md:gap-12">
-      <!-- Intro in the same format as #services: heading on the left, a short paragraph on the right (below it on phones) -->
-      <div class="flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
-        <div>
-          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">Email, by the <span class="font-semibold text-blue">numbers</span></h2>
-        </div>
-        <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
-          <span class="sm:hidden">Your customers already said yes to hearing from you, and when run properly, email earns more than almost any other channel.</span>
-          <span class="hidden sm:inline">Your customers have already said yes to hearing from you, making email one of the few channels where you can reach them again with no extra cost. When it's run properly, it should earn more than almost any other channel.</span>
-        </p>
-      </div>
-      <!-- Phones: compact rows (text left, small chart right, or the chart full width under the text); md+: three equal cards with the charts lined up at the bottom -->
-      <div class="grid gap-3 md:gap-5 md:grid-cols-3">
-        <div class="grid grid-cols-[1fr_auto] gap-x-5 items-center md:flex md:flex-col md:items-stretch p-5 md:p-8 bg-paper rounded-[1rem]">
-          <div class="md:contents">
-            <span class="block font-display font-semibold text-4xl leading-none">$36</span>
-            <span class="block mt-2 text-sm md:text-base leading-snug text-stone">returned for every $1 spent</span>
-          </div>
-          <div class="row-span-2 md:mt-auto md:pt-8 flex justify-center">
-            <div class="return-donut flex h-20 w-20 md:h-36 md:w-36 shrink-0 items-center justify-center rounded-full" role="img" aria-label="36 dollar return for every 1 dollar invested">
-              <div class="flex h-[70%] w-[70%] flex-col items-center justify-center rounded-full bg-paper text-center">
-                <span class="hidden md:block font-display text-2xl">36x</span>
-                <span class="hidden md:block mt-0.5 text-xs uppercase tracking-widest text-stone">ROI</span>
-              </div>
-            </div>
-          </div>
-          <a href="https://www.omnisend.com/blog/email-marketing-roi/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
-        </div>
-        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
-          <span class="font-display font-semibold text-4xl leading-none">$2.87</span>
-          <span class="mt-2 text-sm md:text-base leading-snug text-stone">average revenue per automated email</span>
-          <div class="mt-auto pt-5 md:pt-8 space-y-3 md:space-y-4" role="img" aria-label="Automated emails average 2.87 dollars of revenue each, against 18 cents for scheduled emails">
-            <div>
-              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
-                <span>Scheduled</span>
-                <span>$0.18</span>
-              </div>
-              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
-                <div class="share-bar-fill h-full bg-stone" style="--target: 6%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
-                <span>Automated</span>
-                <span>$2.87</span>
-              </div>
-              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
-                <div class="share-bar-fill h-full bg-blue" style="--target: 100%"></div>
-              </div>
-            </div>
-          </div>
-          <a href="https://saasgoodies.com/email-automation-statistics/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">SaasGoodies, 2026</a>
-        </div>
-        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
-          <span class="font-display font-semibold text-4xl leading-none">37%</span>
-          <span class="mt-2 text-sm md:text-base leading-snug text-stone">of email-driven sales come from just 2% of sends</span>
-          <!-- Waffle charts: each grid is 100 squares, so the filled squares read directly as a percentage. Phones: a small grid with its label beside it -->
-          <div class="mt-auto pt-5 md:pt-8 grid grid-cols-2 gap-5" role="img" aria-label="Of every 100 emails sent, 2 bring in 37 of every 100 dollars of email-driven sales">
-            <div class="flex items-center gap-3 md:block">
-              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 0; --rem: 2"></div>
-              <div>
-                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sends</p>
-                <p class="font-display text-lg leading-tight">2 <span class="font-sans text-xs text-stone">in 100</span></p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 md:block">
-              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 3; --rem: 7"></div>
-              <div>
-                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sales</p>
-                <p class="font-display text-lg leading-tight">37 <span class="font-sans text-xs text-stone">in 100</span></p>
-              </div>
-            </div>
-          </div>
-          <a href="https://www.omnisend.com/2025-ecommerce-marketing-report/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Call to action (shared with work.html and about.html; keep in sync apart from the copy) -->
-    <div class="relative cta-glow mx-auto max-w-6xl grid gap-10 md:gap-12 md:grid-cols-[3fr_2fr] items-center px-5 py-7 md:p-12 bg-navy rounded-[1rem] shadow-xl overflow-hidden">
-        <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
-          <h2 class="font-display text-2xl md:text-3xl text-paper">See what your emails could be earning</h2>
-          <p class="text-sm md:text-lg text-paper/70 mt-4 max-w-xl">
-            <span class="hidden sm:flex">Book a free call with one of the founders, and we'll tell you honestly what we'd change first.</span>
-          </p>
-          <a href="#contact" class="btn w-full max-w-md mt-2 md:mt-8 gap-4 md:gap-12">
-            Book a strategy call
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" class="btn-arrow">
-              <path d="M1 8H43M43 8L36 1M43 8L36 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
-        <div class="hidden md:block relative w-full max-w-sm mx-auto bg-paper rounded-xl shadow-2xl p-6">
-          <div class="flex items-center gap-4">
-            <span class="flex shrink-0 -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"></span>
-            <span>
-              <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone">You'll speak to</span>
-              <span class="block mt-1 font-display text-lg leading-tight text-ink">Jake or Tom (or both!)</span>
-              <span class="block mt-0.5 text-xs text-stone">Co-founders, FromSendr</span>
-            </span>
-          </div>
-          <p class="mt-5 pt-5 border-t border-platinum text-xs font-semibold uppercase tracking-[0.15em] text-navy">30 min &middot; Free &middot; No obligation</p>
-        </div>
-    </div>
-  </section>
-
   <!-- ========== SERVICES ========== -->
-  <section id="services" class="scroll-mt-8 px-6 md:px-10 pt-4 pb-12 md:py-24">
+  <section id="services" class="scroll-mt-8 px-6 md:px-10 pt-8 pb-12 md:py-24">
     <div class="mx-auto max-w-6xl mb-8 md:mb-16 flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
       <div>
         <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">Email marketing, handled <span class="font-semibold text-blue whitespace-nowrap">end to end</span></h2>
@@ -517,6 +406,114 @@
             We aim to have a new sign-up pop-up and your first core automations live within the first 14 days.
           </div>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CALL TO ACTION + STATISTICS ========== -->
+  <section class="flex flex-col gap-12 md:gap-24 px-6 md:px-10 pt-4 pb-12 md:pt-0 md:pb-24">
+    <!-- Call to action (shared with work.html and about.html; keep in sync apart from the copy) -->
+    <div class="relative cta-glow mx-auto w-full max-w-6xl grid gap-10 md:gap-12 md:grid-cols-[3fr_2fr] items-center px-5 py-7 md:p-12 bg-navy rounded-[1rem] shadow-xl overflow-hidden">
+        <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
+          <h2 class="font-display text-2xl md:text-3xl text-paper">See what your emails could be earning</h2>
+          <p class="text-sm md:text-lg text-paper/70 mt-4 max-w-xl">
+            <span class="hidden sm:flex">Book a free call with one of the founders, and we'll tell you honestly what we'd change first.</span>
+          </p>
+          <a href="#contact" class="btn w-full max-w-md mt-2 md:mt-8 gap-4 md:gap-12">
+            Book a strategy call
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" class="btn-arrow">
+              <path d="M1 8H43M43 8L36 1M43 8L36 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hidden md:block relative w-full max-w-sm mx-auto bg-paper rounded-xl shadow-2xl p-6">
+          <div class="flex items-center gap-4">
+            <span class="flex shrink-0 -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"></span>
+            <span>
+              <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone">You'll speak to</span>
+              <span class="block mt-1 font-display text-lg leading-tight text-ink">Jake or Tom (or both!)</span>
+              <span class="block mt-0.5 text-xs text-stone">Co-founders, FromSendr</span>
+            </span>
+          </div>
+          <p class="mt-5 pt-5 border-t border-platinum text-xs font-semibold uppercase tracking-[0.15em] text-navy">30 min &middot; Free &middot; No obligation</p>
+        </div>
+    </div>
+
+    <div id="statistics" class="scroll-mt-8 mx-auto w-full max-w-6xl flex flex-col gap-8 md:gap-12">
+      <!-- Intro in the same format as #services: heading on the left, a short paragraph on the right (below it on phones) -->
+      <div class="flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
+        <div>
+          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">Email, by the <span class="font-semibold text-blue">numbers</span></h2>
+        </div>
+        <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
+          <span class="sm:hidden">Your customers already said yes to hearing from you, and when run properly, email earns more than almost any other channel.</span>
+          <span class="hidden sm:inline">Your customers have already said yes to hearing from you, making email one of the few channels where you can reach them again with no extra cost. When it's run properly, it should earn more than almost any other channel.</span>
+        </p>
+      </div>
+      <!-- Phones: compact rows (text left, small chart right, or the chart full width under the text); md+: three equal cards with the charts lined up at the bottom -->
+      <div class="grid gap-3 md:gap-5 md:grid-cols-3">
+        <div class="grid grid-cols-[1fr_auto] gap-x-5 items-center md:flex md:flex-col md:items-stretch p-5 md:p-8 bg-paper rounded-[1rem]">
+          <div class="md:contents">
+            <span class="block font-display font-semibold text-4xl leading-none">$36</span>
+            <span class="block mt-2 text-sm md:text-base leading-snug text-stone">returned for every $1 spent</span>
+          </div>
+          <div class="row-span-2 md:mt-auto md:pt-8 flex justify-center">
+            <div class="return-donut flex h-20 w-20 md:h-36 md:w-36 shrink-0 items-center justify-center rounded-full" role="img" aria-label="36 dollar return for every 1 dollar invested">
+              <div class="flex h-[70%] w-[70%] flex-col items-center justify-center rounded-full bg-paper text-center">
+                <span class="hidden md:block font-display text-2xl">36x</span>
+                <span class="hidden md:block mt-0.5 text-xs uppercase tracking-widest text-stone">ROI</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.omnisend.com/blog/email-marketing-roi/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
+        </div>
+        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
+          <span class="font-display font-semibold text-4xl leading-none">$2.87</span>
+          <span class="mt-2 text-sm md:text-base leading-snug text-stone">average revenue per automated email</span>
+          <div class="mt-auto pt-5 md:pt-8 space-y-3 md:space-y-4" role="img" aria-label="Automated emails average 2.87 dollars of revenue each, against 18 cents for scheduled emails">
+            <div>
+              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
+                <span>Scheduled</span>
+                <span>$0.18</span>
+              </div>
+              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
+                <div class="share-bar-fill h-full bg-stone" style="--target: 6%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
+                <span>Automated</span>
+                <span>$2.87</span>
+              </div>
+              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
+                <div class="share-bar-fill h-full bg-blue" style="--target: 100%"></div>
+              </div>
+            </div>
+          </div>
+          <a href="https://saasgoodies.com/email-automation-statistics/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">SaasGoodies, 2026</a>
+        </div>
+        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
+          <span class="font-display font-semibold text-4xl leading-none">37%</span>
+          <span class="mt-2 text-sm md:text-base leading-snug text-stone">of email-driven sales come from just 2% of sends</span>
+          <!-- Waffle charts: each grid is 100 squares, so the filled squares read directly as a percentage. Phones: a small grid with its label beside it -->
+          <div class="mt-auto pt-5 md:pt-8 grid grid-cols-2 gap-5" role="img" aria-label="Of every 100 emails sent, 2 bring in 37 of every 100 dollars of email-driven sales">
+            <div class="flex items-center gap-3 md:block">
+              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 0; --rem: 2"></div>
+              <div>
+                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sends</p>
+                <p class="font-display text-lg leading-tight">2 <span class="font-sans text-xs text-stone">in 100</span></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 md:block">
+              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 3; --rem: 7"></div>
+              <div>
+                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sales</p>
+                <p class="font-display text-lg leading-tight">37 <span class="font-sans text-xs text-stone">in 100</span></p>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.omnisend.com/2025-ecommerce-marketing-report/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
+        </div>
       </div>
     </div>
   </section>

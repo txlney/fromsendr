@@ -315,8 +315,9 @@
     }
 }
 
-/* Footer and nav links. The hover fade and the nav's sliding underline are
-   desktop-only (md+); on mobile the colour just switches. */
+/* Footer and nav links. The hover fade is desktop-only (md+); on mobile the colour just
+   switches. Nav links also roll letter by letter on hover (see the text-roll rules below);
+   only the current page's link is underlined. */
 .footer-link {
     color: var(--color-stone);
 }
@@ -336,24 +337,14 @@
     color: var(--color-platinum);
 }
 
-.nav-link:after,
 .nav-link-selected:after {
     content: "";
     position: absolute;
     left: 0;
     bottom: -8px;
+    width: 100%;
     height: 2px;
     background-color: var(--color-blue);
-}
-
-.nav-link:after {
-    width: 0;
-    transition: width 0.2s;
-}
-
-.nav-link-selected:after {
-    width: 100%;
-    opacity: 0.4;
 }
 
 @media (min-width: 768px) {
@@ -361,9 +352,14 @@
     .nav-link:hover {
         transition: color 0.2s ease;
     }
+}
 
-    .nav-link:hover:after {
-        width: 100%;
+/* The phone menu's card is light (see .site-nav above), so its links are navy there */
+@media (max-width: 767px) {
+    .nav-link,
+    .nav-link:hover,
+    .nav-link-selected {
+        color: var(--color-dark-navy);
     }
 }
 
@@ -438,9 +434,10 @@ html body :where(.btn:focus-visible)::before {
     }
 }
 
-/* Text-roll button (index hero's "Book a call with us"): instead of the platinum fill, hovering
+/* Text-roll button (index hero's "Book a call with us", and the nav's "Book a call"): instead of the platinum fill, hovering
    rolls the label up to an identical copy (.btn-roll-text holds the label twice, the second
-   aria-hidden), turns the trailing arrow 45deg and grows the button slightly; pressing shrinks
+   aria-hidden) one letter after another (script.js wraps each letter in a .btn-roll-char and adds
+   .is-split; without JS the label rolls as one block) and grows the button slightly; pressing shrinks
    it. The easing overshoots a little, like a spring. Hover and press are mouse-only, so phones
    get a static button. Single-class selectors, so they beat the base .btn rules above (0,0,2)
    for gap, transition and the hover colour. */
@@ -448,19 +445,11 @@ html body :where(.btn:focus-visible)::before {
     --btn-hover-color: var(--btn-color);
     --roll-ease: cubic-bezier(0.34, 1.3, 0.64, 1);
     justify-content: center;
-    gap: 0.75rem;
     transition: transform 0.45s var(--roll-ease), background-color 0.2s ease;
 }
 
 .btn-roll::before {
     display: none;
-}
-
-.btn-roll-icon {
-    flex-shrink: 0;
-    width: 1em;
-    height: 1em;
-    transition: transform 0.45s var(--roll-ease);
 }
 
 .btn-roll-text {
@@ -472,7 +461,20 @@ html body :where(.btn:focus-visible)::before {
 .btn-roll-text > span {
     display: block;
     white-space: nowrap;
-    transition: transform 0.45s var(--roll-ease);
+}
+
+/* Whatever rolls (each letter, or the whole label without JS) moves by --roll, set on hover/focus.
+   No overshoot here, or a gap would show under the letters. --i is the letter's position. */
+.btn-roll-text:not(.is-split) > span,
+.btn-roll-char {
+    transform: translateY(var(--roll, 0));
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-roll-char {
+    display: inline-block;
+    white-space: pre;
+    transition-delay: calc(var(--i) * 0.02s);
 }
 
 /* The copy waits just below the clip, then both move up by one line */
@@ -483,26 +485,22 @@ html body :where(.btn:focus-visible)::before {
     right: 0;
 }
 
-.btn-roll:focus-visible .btn-roll-text > span {
-    transform: translateY(-100%);
-}
-
-.btn-roll:focus-visible .btn-roll-icon {
-    transform: rotate(45deg);
+.btn-roll:focus-visible,
+.nav-link:focus-visible,
+.nav-link-selected:focus-visible {
+    --roll: -100%;
 }
 
 @media (hover: hover) and (pointer: fine) {
+    .btn-roll:hover,
+    .nav-link:hover,
+    .nav-link-selected:hover {
+        --roll: -100%;
+    }
+
     .btn-roll:hover {
         transform: scale(1.02);
         background-color: color-mix(in srgb, var(--btn-bg) 90%, white);
-    }
-
-    .btn-roll:hover .btn-roll-text > span {
-        transform: translateY(-100%);
-    }
-
-    .btn-roll:hover .btn-roll-icon {
-        transform: rotate(-45deg);
     }
 
     .btn-roll:active {
@@ -512,14 +510,14 @@ html body :where(.btn:focus-visible)::before {
 
 @media (prefers-reduced-motion: reduce) {
     .btn-roll,
-    .btn-roll-icon,
-    .btn-roll-text > span {
+    .btn-roll-text:not(.is-split) > span,
+    .btn-roll-char {
         transition: none;
     }
 
     html body .btn-roll,
-    html body .btn-roll .btn-roll-icon,
-    html body .btn-roll .btn-roll-text > span {
+    html body .btn-roll-text > span,
+    html body .btn-roll-text .btn-roll-char {
         transform: none;
     }
 }
