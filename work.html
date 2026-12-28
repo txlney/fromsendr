@@ -44,21 +44,21 @@
   <button type="button" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
     <span class="site-menu-icon" aria-hidden="true"></span>
   </button>
-  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold uppercase" aria-label="Main navigation">
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold lowercase" aria-label="Main navigation">
     <a href="/" class="nav-link">Home</a>
     <a href="/work" class="nav-link-selected">Work</a>
     <a href="/about" class="nav-link">About</a>
     <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
-    <a href="/#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
+    <a href="/#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
   </nav>
   <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
-  <a href="/#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
+  <a href="/#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
 
   <main id="main">
   <!-- ========== INTRO ========== -->
   <header class="overflow-hidden bg-navy text-platinum">
     <div class="mx-auto max-w-6xl px-6 md:px-10 pt-28 md:pt-32 text-center">
-      <h1 class="font-display text-4xl md:text-[2.75rem] leading-[1.08]">Emails built to be <span class="font-semibold text-blue">opened</span></h1>
+      <h1 class="font-display text-4xl md:text-[2.75rem] leading-[1.08]">emails built to be <span class="font-semibold text-blue">opened</span></h1>
       <p class="mt-6 text-silver text-sm md:text-lg max-w-xl mx-auto">Campaigns and flows we've designed for e-commerce brands. Open any email to read it in full.</p>
     </div>
     <div class="mx-auto max-w-6xl px-6 md:px-10 mt-12 md:mt-16 h-40 md:h-72 overflow-hidden grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-5" aria-hidden="true">
@@ -73,7 +73,7 @@
   <!-- ========== PROJECTS ========== -->
   <section id="selected-work" class="scroll-mt-8 mx-auto max-w-6xl px-6 md:px-10 pt-16 md:pt-24 pb-20 md:pb-28">
     <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-ink/10 pb-6 mb-4">
-      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">Selected work</h2>
+      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">selected work</h2>
       <!-- Colour key for the card labels below: flows navy, campaigns blue -->
       <p class="hidden sm:flex flex-wrap gap-x-5 gap-y-2 text-xs md:text-sm uppercase tracking-[0.2em] text-stone">
         <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-navy"></span>Flows</span>
@@ -203,10 +203,10 @@
   <!-- ========== ARCHIVE ========== -->
   <section id="archive" class="bg-navy text-paper py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6 md:px-10 mb-10 md:mb-14 flex flex-col gap-3 md:flex-row md:justify-between">
-      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">From the archive</h2>
+      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">from the archive</h2>
       <p class="text-xs md:text-sm text-paper/60 max-w-sm md:text-right">More of our designs. Drag or scroll sideways to browse, and scroll inside any email to read it.</p>
     </div>
-    <div class="archive-strip">
+    <div class="archive-strip" data-lenis-prevent>
         <div class="archive-card"><img src="images/work/bucs-full-thumb.webp" class="w-full rounded-[0.7rem]" loading="lazy" decoding="async" alt="Tampa Bay Buccaneers welcome email"></div>
         <div class="archive-card"><img src="images/work/cstheory-2-full-thumb.webp" class="w-full rounded-[0.7rem]" loading="lazy" decoding="async" alt="CS Theory Clay vs Powder campaign"></div>
         <div class="archive-card"><img src="images/work/replab-2-full-thumb.webp" class="w-full rounded-[0.7rem]" loading="lazy" decoding="async" alt="RepLab campaign"></div>
@@ -223,40 +223,21 @@
 
   <!-- ========== CTA ========== -->
   <section class="px-6 md:px-10 py-16 md:py-28">
-    <div class="relative cta-glow mx-auto max-w-6xl grid gap-10 md:gap-12 md:grid-cols-[3fr_2fr] items-center px-5 py-7 md:p-12 bg-navy rounded-[1rem] shadow-xl overflow-hidden">
+    <!-- Call to action: the same pill-shaped card as index.html's mid-page CTA (heading and copy left, .btn-roll button right from md; stacked and centred on phones) -->
+    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col md:flex-row md:justify-between items-center gap-6 md:gap-12 px-5 py-7 md:py-16 md:px-24 bg-navy rounded-[1rem] md:rounded-full shadow-xl overflow-hidden">
       <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
-        <h2 class="font-display text-2xl md:text-3xl text-paper">Want emails like these for your brand?</h2>
-        <p class="text-sm md:text-lg text-paper/70 mt-4 max-w-xl">
-          <span class="hidden sm:flex">Book a free call and we'll talk through what we'd design for you first.</span>
-        </p>
-        <div class="md:hidden mt-2 md:mt-5 flex items-center gap-3">
-          <span class="flex -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-10 w-10 rounded-full object-cover grayscale ring-2 ring-navy"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-10 w-10 rounded-full object-cover grayscale ring-2 ring-navy"></span>
-          <span class="text-sm text-paper/80 text-left">You'll speak to Jake or Tom <span class="whitespace-nowrap">(or both!)</span></span>
-        </div>
-        <a href="/#contact" class="btn w-full max-w-md mt-6 md:mt-8 gap-4 md:gap-12">
-          Book a strategy call
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" class="btn-arrow">
-            <path d="M1 8H43M43 8L36 1M43 8L36 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <h2 class="font-display text-xl md:text-3xl text-paper">want emails like these for your brand?</h2>
+        <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call and we'll talk through what we'd design for you first.</p>
       </div>
-      <div class="hidden md:block relative w-full max-w-sm mx-auto bg-paper rounded-xl shadow-2xl p-6">
-        <div class="flex items-center gap-4">
-          <span class="flex shrink-0 -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"></span>
-          <span>
-            <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone">You'll speak to</span>
-            <span class="block mt-1 font-display text-lg leading-tight text-ink">Jake or Tom (or both!)</span>
-            <span class="block mt-0.5 text-xs text-stone">Co-founders, FromSendr</span>
-          </span>
-        </div>
-        <p class="mt-5 pt-5 border-t border-platinum text-xs font-semibold uppercase tracking-[0.15em] text-navy">30 min &middot; Free &middot; No obligation</p>
-      </div>
+      <a href="/#contact" class="btn btn-roll relative shrink-0 w-full max-w-xs md:w-auto">
+        <span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span>
+      </a>
     </div>
   </section>
   </main>
 
   <!-- ========== FULL EMAIL MODAL ========== -->
-  <dialog id="email-modal" aria-labelledby="email-modal-title" class="m-auto w-[min(86vw,38rem)] max-h-[90vh] p-0 bg-paper rounded-[1rem] shadow-2xl backdrop:bg-navy/60">
+  <dialog id="email-modal" data-lenis-prevent aria-labelledby="email-modal-title" class="m-auto w-[min(86vw,38rem)] max-h-[90vh] p-0 bg-paper rounded-[1rem] shadow-2xl backdrop:bg-navy/60">
     <div class="sticky top-0 z-10 flex items-center justify-between bg-navy px-6 py-3 text-platinum">
       <span id="email-modal-title" class="font-sans text-lg"></span>
       <button type="button" id="email-modal-close" class="text-xl leading-none md:hover:rotate-90 md:duration-200" aria-label="Close">&#x2715;</button>
@@ -302,6 +283,7 @@
     </div>
   </footer>
 
+  <script src="lenis.min.js"></script>
   <script src="script.js"></script>
   <script src="work.js"></script>
 </body>

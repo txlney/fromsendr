@@ -118,15 +118,15 @@
   <button type="button" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
     <span class="site-menu-icon" aria-hidden="true"></span>
   </button>
-  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold uppercase" aria-label="Main navigation">
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold lowercase" aria-label="Main navigation">
     <a href="/" class="nav-link-selected">Home</a>
     <a href="/work" class="nav-link">Work</a>
     <a href="/about" class="nav-link">About</a>
     <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
-    <a href="#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
+    <a href="#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
   </nav>
   <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
-  <a href="#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>Book a call</span><span aria-hidden="true">Book a call</span></span></a>
+  <a href="#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
 
   <main id="main">
   <!-- The hero fills the first screen on md+ (.hero-full, see styles.css) -->
@@ -138,25 +138,30 @@
         <!-- Below lg the size follows the screen width so the longest phrase (~12.1em wide) fits on one line beside the column's padding (px-6, md:px-10), capped at 3rem -->
         <h1 class="font-display text-[length:min(calc((100vw_-_3.5rem)/12.35),3rem)] md:text-[length:min(calc((100vw_-_5.5rem)/12.35),3rem)] lg:text-[2.5rem] xl:text-[3.25rem] leading-[1.08] text-navy">
           <!-- Screen readers get this sentence instead of the animation (script.js swaps the first phrase for all of them, "a, b, c and d") -->
-          <span id="typewriter-label" class="sr-only">We build emails that recover abandoned carts</span>
-          <span class="block" aria-hidden="true">We build emails that</span>
+          <span id="typewriter-label" class="sr-only">we build emails that recover abandoned carts</span>
+          <span class="block" aria-hidden="true">we build emails that</span>
           <!-- Grid: script.js stacks an invisible copy of every phrase in this cell, so the heading never changes height while typing. Phrases come from data-phrases (the first is also the starting text, shown as-is without JS or with reduced motion), and the line alternates between blue and orange -->
           <span class="grid font-semibold max-w-4xl mx-auto lg:mx-0" aria-hidden="true">
             <span class="col-start-1 row-start-1 text-blue"><span id="typewriter" data-phrases="recover abandoned carts|turn buyers into regulars|bring customers back|make every send count">recover abandoned carts</span><span class="typewriter-cursor inline-block w-[2px] md:w-[3px] h-[0.9em] bg-current align-middle animate-pulse ml-1"></span></span>
           </span>
         </h1>
-        <p class="mt-8 md:mt-10 text-stone text-base leading-relaxed md:text-lg max-w-xl mx-auto lg:mx-0">We'll go through your email setup with you, show you where revenue is slipping away, and what we'd fix first.</p>
+        <p class="hidden md:block mt-8 md:mt-10 text-stone text-base leading-relaxed md:text-lg max-w-xl mx-auto lg:mx-0">
+          We work closely with e-commerce brands to plan, write, design, and manage emails that actually retain customers.
+          Book a free call with us to discuss your email strategy.</p>
+        <p class="md:hidden mt-8 md:mt-10 text-stone text-base leading-relaxed md:text-lg max-w-xl mx-auto lg:mx-0">
+        We work closely with e-commerce brands to create emails that retain customers.
+        Book a call to discuss your strategy.</p>
         <!-- Phones stack button, reassurance line, link; from sm the button and link share a row with the line wrapped below (order classes) -->
         <div class="mt-8 md:mt-20 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-x-8 gap-y-3">
           <!-- .btn-roll (styles.css): on hover the label rolls up to the aria-hidden copy -->
           <a href="#contact" class="btn btn-roll order-1 w-full sm:w-auto max-w-xs sm:max-w-none mx-auto sm:mx-0">
-            <span class="btn-roll-text"><span>Book a call with us</span><span aria-hidden="true">Book a call with us</span></span>
+            <span class="btn-roll-text"><span>book a call with us</span><span aria-hidden="true">book a call with us</span></span>
           </a>
           <a href="/work" class="group order-3 sm:order-2 inline-flex items-center gap-2 py-2 text-sm md:text-base font-semibold text-navy">
-            See our work
+            see our work
             <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
           </a>
-          <p class="order-2 sm:order-3 sm:basis-full text-xs uppercase tracking-[0.15em] text-stone">Free &middot; 30 min &middot; No obligation</p>
+          <p class="hidden order-2 sm:order-3 sm:basis-full text-xs uppercase tracking-[0.15em] text-stone">Free &middot; 30 min &middot; No obligation</p>
         </div>
       </div>
 
@@ -183,12 +188,11 @@
   <section id="services" class="scroll-mt-8 px-6 md:px-10 pt-8 pb-12 md:py-24">
     <div class="mx-auto max-w-6xl mb-8 md:mb-16 flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
       <div>
-        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">Email marketing, handled <span class="font-semibold text-blue whitespace-nowrap">end to end</span></h2>
+        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">end to end email marketing</h2>
       </div>
       <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
-        <span class="sm:hidden">Most brands juggle a designer, a copywriter and someone who "does the Klaviyo stuff". We do all of it, so nothing falls through the gaps.</span>
-        <span class="hidden sm:inline">Most brands end up juggling a designer, a copywriter and someone who "does the Klaviyo stuff". Things fall through the gaps between them.
-        We handle every part of your email marketing ourselves, so the creative, the tech and the strategy all pull in the same direction.</span>
+        <span class="sm:hidden">Many brands juggle a designer, a copywriter and someone who "does the Klaviyo stuff". We do all of it, and we keep everything aligned.</span>
+        <span class="hidden sm:inline">Many brands juggle a designer, a copywriter and someone who "does the Klaviyo stuff". We take care of everything, so the creative, the tech, and the strategy are all aligned.</span>
       </p>
     </div>
     <div class="mx-auto max-w-6xl grid sm:grid-cols-2 sm:auto-rows-fr gap-3 sm:gap-4 md:gap-6">
@@ -200,7 +204,7 @@
         <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20" fill="currentColor" aria-hidden="true"><path d="M244,92.68a11.93,11.93,0,0,0-3.51-8.48L171.8,15.51a12,12,0,0,0-17,0L125.78,44.56,66.92,66.63a12.06,12.06,0,0,0-7.63,9.26L36.05,215.34A4,4,0,0,0,40,220a4.89,4.89,0,0,0,.66-.05L180.1,196.7a12,12,0,0,0,9.27-7.62l22.07-58.86,29-29A11.92,11.92,0,0,0,244,92.68Zm-62.12,93.59a4,4,0,0,1-3.09,2.54L51.66,210l58.45-58.45a24,24,0,1,0-5.66-5.66L46,204.35,67.19,77.21a4,4,0,0,1,2.54-3.09L127,52.64,203.35,129ZM108,132a16,16,0,1,1,16,16A16,16,0,0,1,108,132ZM234.83,95.51,208,122.34,133.66,48l26.82-26.82a4,4,0,0,1,5.66,0l68.69,68.69a4,4,0,0,1,0,5.65Z"/></svg>
         <div class="relative flex items-center gap-3 md:gap-4">
           <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue text-paper font-display text-sm md:text-base">01</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Copy &amp; design</h3>
+          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">copy &amp; design</h3>
         </div>
         <p class="relative md:hidden text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">On-brand copy and mobile-first design, written and built to work together.</p>
         <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
@@ -214,7 +218,7 @@
         <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-silver/30" fill="currentColor" aria-hidden="true"><path d="M160,108h48a12,12,0,0,0,12-12V48a12,12,0,0,0-12-12H160a12,12,0,0,0-12,12V68H128a20,20,0,0,0-20,20v36H68V112a12,12,0,0,0-12-12H24a12,12,0,0,0-12,12v32a12,12,0,0,0,12,12H56a12,12,0,0,0,12-12V132h40v36a20,20,0,0,0,20,20h20v20a12,12,0,0,0,12,12h48a12,12,0,0,0,12-12V160a12,12,0,0,0-12-12H160a12,12,0,0,0-12,12v20H128a12,12,0,0,1-12-12V88a12,12,0,0,1,12-12h20V96A12,12,0,0,0,160,108ZM60,144a4,4,0,0,1-4,4H24a4,4,0,0,1-4-4V112a4,4,0,0,1,4-4H56a4,4,0,0,1,4,4Zm96,16a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4v48a4,4,0,0,1-4,4H160a4,4,0,0,1-4-4Zm0-112a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V96a4,4,0,0,1-4,4H160a4,4,0,0,1-4-4Z"/></svg>
         <div class="relative flex items-center gap-3 md:gap-4">
           <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-navy text-paper font-display text-sm md:text-base">02</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Flows &amp; automation</h3>
+          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">flows &amp; automation</h3>
         </div>
         <p class="relative md:hidden text-stone text-sm leading-relaxed pr-16 sm:pr-6">Automated emails that turn sign-ups into customers, around the clock.</p>
         <p class="relative hidden md:block text-stone text-sm lg:text-base leading-relaxed max-w-sm">
@@ -229,7 +233,7 @@
         <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20 sm:text-silver/30" fill="currentColor" aria-hidden="true"><path d="M208,36H180V24a4,4,0,0,0-8,0V36H84V24a4,4,0,0,0-8,0V36H48A12,12,0,0,0,36,48V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V48A12,12,0,0,0,208,36ZM48,44H76V56a4,4,0,0,0,8,0V44h88V56a4,4,0,0,0,8,0V44h28a4,4,0,0,1,4,4V84H44V48A4,4,0,0,1,48,44ZM208,212H48a4,4,0,0,1-4-4V92H212V208A4,4,0,0,1,208,212Zm-72-80a8,8,0,1,1-8-8A8,8,0,0,1,136,132Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,180,132ZM92,172a8,8,0,1,1-8-8A8,8,0,0,1,92,172Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,136,172Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,180,172Z"/></svg>
         <div class="relative flex items-center gap-3 md:gap-4">
           <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue sm:bg-navy text-paper font-display text-sm md:text-base">03</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Campaign strategy</h3>
+          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">campaign strategy</h3>
         </div>
         <p class="relative md:hidden text-silver/85 sm:text-stone text-sm leading-relaxed pr-16 sm:pr-6">Campaigns planned around your launches, seasons and stock.</p>
         <p class="relative hidden md:block text-stone text-sm lg:text-base leading-relaxed max-w-sm">
@@ -243,7 +247,7 @@
         <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-silver/30 sm:text-blue/20" fill="currentColor" aria-hidden="true"><path d="M224,52H32a4,4,0,0,0-4,4V192a12,12,0,0,0,12,12H216a12,12,0,0,0,12-12V56A4,4,0,0,0,224,52Zm-10.28,8L128,138.57,42.28,60ZM216,196H40a4,4,0,0,1-4-4V65.09L125.3,147a4,4,0,0,0,5.4,0L220,65.09V192A4,4,0,0,1,216,196Z"/></svg>
         <div class="relative flex items-center gap-3 md:gap-4">
           <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-navy sm:bg-blue text-paper font-display text-sm md:text-base">04</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Deliverability</h3>
+          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">deliverability</h3>
         </div>
         <p class="relative md:hidden text-stone sm:text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">A healthy sender reputation and segments that keep you out of spam.</p>
         <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
@@ -257,7 +261,7 @@
         <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20" fill="currentColor" aria-hidden="true"><path d="M235.71,134.51l-32-80h0a4,4,0,0,0-4.57-2.41L132,67V40a4,4,0,0,0-8,0V68.79L55.13,84.1a4,4,0,0,0-2.84,2.41h0v0h0l-32,80A4,4,0,0,0,20,168c0,20.4,22.08,28,36,28s36-7.6,36-28a4,4,0,0,0-.29-1.49L61.46,90.88,124,77V212H104a4,4,0,0,0,0,8h48a4,4,0,0,0,0-8H132V75.21l61.47-13.66-29.18,73A4,4,0,0,0,164,136c0,20.4,22.08,28,36,28s36-7.6,36-28A4,4,0,0,0,235.71,134.51ZM56,188c-7.15,0-27.37-3.56-28-19.27l28-70,28,70C83.37,184.44,63.15,188,56,188Zm144-32c-7.15,0-27.37-3.56-28-19.27l28-70,28,70C227.37,152.44,207.15,156,200,156Z"/></svg>
         <div class="relative flex items-center gap-3 md:gap-4">
           <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue text-paper font-display text-sm md:text-base">05</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Constant A/B testing</h3>
+          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">constant A/B testing</h3>
         </div>
         <p class="relative md:hidden text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">We test subject lines, layouts and send times to find what really works.</p>
         <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
@@ -269,11 +273,11 @@
       <a href="#contact" class="group hidden sm:flex flex-col justify-between gap-4 md:gap-6 p-5 md:p-8 lg:p-10 bg-paper text-ink rounded-[1rem]">
         <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 rounded-full bg-navy text-paper font-display text-sm md:text-base">+</span>
         <span>
-          <span class="block text-lg leading-tight md:text-2xl md:leading-snug font-semibold">Want the lot?</span>
+          <span class="block text-lg leading-tight md:text-2xl md:leading-snug font-semibold">want the lot?</span>
           <span class="block mt-2 md:mt-4 text-sm md:text-base leading-relaxed text-stone max-w-sm">Most brands need all five. We'll show you where to start.</span>
         </span>
         <span class="flex items-center gap-2 text-sm md:text-base font-semibold text-ink">
-          Book a call
+          book a call
           <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
         </span>
       </a>
@@ -285,7 +289,7 @@
   <section id="process" class="scroll-mt-8 bg-paper px-6 md:px-10 py-12 md:py-24">
     <div class="mx-auto max-w-6xl">
       <div class="mb-6 md:mb-12">
-        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">Built around your brand</h2>
+        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">built around your brand</h2>
       </div>
       <!-- Below md every description is shown (styles.css, script.js), so it's a plain numbered list there -->
       <ol class="grid gap-3 md:gap-6 sm:grid-cols-2 lg:grid-cols-4 md:items-start">
@@ -294,7 +298,7 @@
             <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-1">
               <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">1</span>
               <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">Audit</span>
+              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">audit</span>
             </button>
           </h3>
           <div id="process-step-1" class="process-step-detail"><div>
@@ -306,7 +310,7 @@
             <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-2">
               <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">2</span>
               <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">Plan</span>
+              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">plan</span>
             </button>
           </h3>
           <div id="process-step-2" class="process-step-detail"><div>
@@ -318,7 +322,7 @@
             <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-3">
               <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">3</span>
               <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">Build</span>
+              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">build</span>
             </button>
           </h3>
           <div id="process-step-3" class="process-step-detail"><div>
@@ -330,7 +334,7 @@
             <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-4">
               <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">4</span>
               <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">Optimise</span>
+              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">optimise</span>
             </button>
           </h3>
           <div id="process-step-4" class="process-step-detail"><div>
@@ -342,21 +346,21 @@
   </section>
 
   <!-- ========== FAQ ========== -->
-  <section id="faq" class="scroll-mt-8 px-6 md:px-10 py-12 md:py-24">
+  <section id="faq" class="scroll-mt-8 px-6 md:px-10 py-12 md:py-32">
     <div class="mx-auto max-w-6xl grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16 items-start">
       <div>
         <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">FAQs</h2>
         <p class="mt-4 md:mt-6 text-stone text-base md:text-lg leading-relaxed max-w-md">
           Some questions commonly asked before getting started. Anything else, just ask on a call.
         </p>
-        <a href="#contact" class="group mt-6 inline-flex items-center gap-2 text-sm md:text-base font-semibold text-navy">
+        <a href="#contact" class="hidden group mt-6 inline-flex items-center gap-2 text-sm md:text-base font-semibold text-navy">
           Ask us directly
           <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
       <div class="flex flex-col gap-4">
-        <details class="group bg-paper rounded-[1rem] shadow-xl">
+        <details class="group bg-paper rounded-[1rem]">
           <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span class="text-base md:text-xl text-ink">How much does it cost?</span>
             <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
@@ -366,7 +370,7 @@
           </div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem] shadow-xl">
+        <details class="group bg-paper rounded-[1rem]">
           <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span class="text-base md:text-xl text-ink">Which email platforms do you work with?</span>
             <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
@@ -376,7 +380,7 @@
           </div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem] shadow-xl">
+        <details class="group bg-paper rounded-[1rem]">
           <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span class="text-base md:text-xl text-ink">Do I have to sign up for the long term?</span>
             <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
@@ -386,7 +390,7 @@
           </div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem] shadow-xl">
+        <details class="group bg-paper rounded-[1rem]">
           <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span class="text-base md:text-xl text-ink">How involved do we need to be?</span>
             <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
@@ -396,7 +400,7 @@
           </div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem] shadow-xl">
+        <details class="group bg-paper rounded-[1rem]">
           <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <span class="text-base md:text-xl text-ink">How soon will we see results?</span>
             <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
@@ -411,43 +415,27 @@
   </section>
 
   <!-- ========== CALL TO ACTION + STATISTICS ========== -->
-  <section class="flex flex-col gap-12 md:gap-24 px-6 md:px-10 pt-4 pb-12 md:pt-0 md:pb-24">
-    <!-- Call to action (shared with work.html and about.html; keep in sync apart from the copy) -->
-    <div class="relative cta-glow mx-auto w-full max-w-6xl grid gap-10 md:gap-12 md:grid-cols-[3fr_2fr] items-center px-5 py-7 md:p-12 bg-navy rounded-[1rem] shadow-xl overflow-hidden">
+  <section class="flex flex-col gap-16 md:gap-32 px-6 md:px-10 pt-4 pb-12 md:pt-0 md:pb-24">
+    <!-- Call to action: a simplified mid-page version of the CTA card on work.html and about.html (no "who you'll speak to" card; the button uses the hero's .btn-roll label roll) -->
+    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col md:flex-row md:justify-between items-center gap-6 md:gap-12 px-5 py-7 md:py-16 md:px-24 bg-navy rounded-[1rem] md:rounded-full shadow-xl overflow-hidden">
         <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
-          <h2 class="font-display text-2xl md:text-3xl text-paper">See what your emails could be earning</h2>
-          <p class="text-sm md:text-lg text-paper/70 mt-4 max-w-xl">
-            <span class="hidden sm:flex">Book a free call with one of the founders, and we'll tell you honestly what we'd change first.</span>
-          </p>
-          <a href="#contact" class="btn w-full max-w-md mt-2 md:mt-8 gap-4 md:gap-12">
-            Book a strategy call
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16" fill="none" aria-hidden="true" class="btn-arrow">
-              <path d="M1 8H43M43 8L36 1M43 8L36 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+          <h2 class="font-display text-xl md:text-3xl text-paper">do you know what your emails could be earning?</h2>
+          <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call with us, and we'll tell you what we'd change first.</p>
         </div>
-        <div class="hidden md:block relative w-full max-w-sm mx-auto bg-paper rounded-xl shadow-2xl p-6">
-          <div class="flex items-center gap-4">
-            <span class="flex shrink-0 -space-x-3"><img src="images/people/tom-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"><img src="images/people/jake-avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover grayscale ring-2 ring-paper"></span>
-            <span>
-              <span class="block text-[0.65rem] uppercase tracking-[0.2em] text-stone">You'll speak to</span>
-              <span class="block mt-1 font-display text-lg leading-tight text-ink">Jake or Tom (or both!)</span>
-              <span class="block mt-0.5 text-xs text-stone">Co-founders, FromSendr</span>
-            </span>
-          </div>
-          <p class="mt-5 pt-5 border-t border-platinum text-xs font-semibold uppercase tracking-[0.15em] text-navy">30 min &middot; Free &middot; No obligation</p>
-        </div>
+        <a href="#contact" class="btn btn-roll relative shrink-0 w-full max-w-xs md:w-auto">
+          <span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span>
+        </a>
     </div>
 
     <div id="statistics" class="scroll-mt-8 mx-auto w-full max-w-6xl flex flex-col gap-8 md:gap-12">
       <!-- Intro in the same format as #services: heading on the left, a short paragraph on the right (below it on phones) -->
       <div class="flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
         <div>
-          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">Email, by the <span class="font-semibold text-blue">numbers</span></h2>
+          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">the numbers behind the emails</h2>
         </div>
         <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
-          <span class="sm:hidden">Your customers already said yes to hearing from you, and when run properly, email earns more than almost any other channel.</span>
-          <span class="hidden sm:inline">Your customers have already said yes to hearing from you, making email one of the few channels where you can reach them again with no extra cost. When it's run properly, it should earn more than almost any other channel.</span>
+          <span class="sm:hidden">Your customers already said yes to hearing from you. When run properly, email earns more than almost any other channel.</span>
+          <span class="hidden sm:inline">Your customers have already said yes to hearing from you, making email a key channel where you can reach them again with no extra cost.</span>
         </p>
       </div>
       <!-- Phones: compact rows (text left, small chart right, or the chart full width under the text); md+: three equal cards with the charts lined up at the bottom -->
@@ -522,7 +510,7 @@
   <section id="contact" class="scroll-mt-8 bg-paper">
     <div class="mx-auto max-w-6xl px-6 md:px-10 pt-12 md:pt-24 pb-4 md:pb-10 grid gap-6 md:gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12 items-center">
       <div>
-        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl text-navy">Book a free <span class="font-semibold text-blue">strategy</span> call with us</h2>
+        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl text-navy">book a free strategy call with us</h2>
         <p class="mt-4 md:mt-6 text-stone text-base md:text-lg max-w-xl leading-relaxed">Pick a time below. It's free, and there's no obligation to work with us afterwards.</p>
         <!-- Phones skip this: the same address is under the booking widget -->
         <p class="hidden md:block mt-12 text-sm text-stone">
@@ -530,7 +518,7 @@
         </p>
       </div>
       <div class="bg-platinum rounded-[1rem] p-5 md:p-8">
-        <p class="text-lg md:text-xl font-semibold text-ink">What happens on the call</p>
+        <p class="text-lg md:text-xl font-semibold text-ink">what happens on the call</p>
         <ol class="mt-4 md:mt-5 space-y-3 md:space-y-4 text-sm text-stone">
           <li class="flex gap-4"><span class="w-3 shrink-0 font-display text-lg leading-6 text-blue">1</span><span>You tell us about your brand and your current email situation.</span></li>
           <li class="flex gap-4"><span class="w-3 shrink-0 font-display text-lg leading-6 text-blue">2</span><span>We look through your flows, campaigns and lists together.</span></li>
@@ -591,6 +579,7 @@
     </div>
   </footer>
 
+  <script src="lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,3 +1,10 @@
+// Smooth scrolling (lenis.min.js, loaded just before this file): turns each mouse-wheel notch
+// into a short eased glide instead of a fixed jump. Touch, trackpad momentum, keyboard and
+// in-page # links keep the browser's own scrolling, and Lenis turns itself off with
+// prefers-reduced-motion. Areas that scroll on their own opt out with data-lenis-prevent
+// (work page: the archive strip and the email modal).
+const lenis = window.Lenis ? new Lenis({ autoRaf: true }) : null;
+
 // Site nav: on hover devices the panel is pure CSS (see .site-nav in styles.css).
 // Phones (below md) get a menu button that opens and closes it. Touch screens at
 // md+ have no hover or menu button, so there the first tap on the logo opens the
@@ -13,6 +20,8 @@ const isWide = window.matchMedia("(min-width: 768px)");
 const setNavOpen = (open) => {
     siteNav.classList.toggle("is-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
+    // overflow: hidden doesn't stop Lenis scrolling the page from code, so pause it too
+    if (lenis) open ? lenis.stop() : lenis.start();
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 };
@@ -183,4 +192,56 @@ if (phrases.length) {
         typewriter.textContent = "";
         tick();
     }
+}
+
+// Reveal: the given items rise and fade in, staggered, the first time `section` scrolls
+// into view, and then stay put (scrolling back up doesn't hide them again). Styles are
+// .reveal in styles.css. Skipped with reduced motion, and for a section that is already on
+// screen when the page loads (e.g. the short 404 page), so nothing is hidden and re-shown.
+const revealOnScroll = (section, items) => {
+    if (!section || !items.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (section.getBoundingClientRect().top < window.innerHeight) return;
+
+    items.forEach(([el, i]) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--reveal-i", i);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        items.forEach(([el]) => el.classList.add("is-revealed"));
+        // After the last one lands (longest delay + 0.8s transition), hand each element its own styles back
+        const last = Math.max(...items.map(([, i]) => i));
+        setTimeout(() => {
+            items.forEach(([el]) => {
+                el.classList.remove("reveal", "is-revealed");
+                el.style.removeProperty("--reveal-i");
+            });
+        }, last * 60 + 900);
+    }, { threshold: 0.15 });
+    observer.observe(section);
+};
+
+// Footer: the logo first, then each link column rising together (row by row), then the
+// divider and the bottom row. Works off the footer's structure, so every page's footer
+// gets it without extra markup.
+const footer = document.querySelector("footer");
+if (footer) {
+    const [top, divider, bottom] = footer.children;
+    const items = [];
+    const logo = top && top.querySelector("img");
+    if (logo) items.push([logo, 0]);
+    let rows = 0;
+    if (top) {
+        top.querySelectorAll(".footer-link").forEach((link) => {
+            const row = [...link.parentElement.children].indexOf(link);
+            rows = Math.max(rows, row + 1);
+            items.push([link, row + 1]);
+        });
+    }
+    if (divider) items.push([divider, rows + 1]);
+    if (bottom) [...bottom.children].forEach((el) => items.push([el, rows + 2]));
+    revealOnScroll(footer, items);
 }

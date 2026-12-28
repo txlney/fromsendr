@@ -19,6 +19,43 @@
     letter-spacing: -0.02em;
 }
 
+/* Smooth wheel scrolling (Lenis, set up in script.js): the library's own stylesheet.
+   Lenis puts these classes on <html> itself. */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+}
+
+/* Lenis's stylesheet also gives [data-lenis-prevent] areas overscroll-behavior: contain.
+   Left out on purpose: at the end of an archive card the wheel should carry on scrolling
+   the page (natively), as it did before Lenis. */
+
+/* Only mid-glide, so a wheel turn over the Calendly embed keeps scrolling the page */
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
+/* Reveal (script.js): elements that rise and fade in once when their section scrolls into
+   view (the footer). Only script.js adds .reveal, and only without prefers-reduced-motion,
+   so without JS everything is simply visible. --reveal-i staggers them 60ms apart. Once the
+   transition is over, script.js removes these classes again, so the element's own
+   transitions (e.g. .footer-link's hover fade) come back. */
+.reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+
+.reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+}
+
 /* "Skip to content": the first thing in every page, off-screen until it gets keyboard focus */
 .skip-link {
     position: fixed;
@@ -243,8 +280,9 @@
         border-radius: 1.75rem;
         transform: none;
         visibility: visible;
-        /* Frosted glass: translucent navy over a blur of the page behind it */
-        background-color: rgb(193, 201, 207, 0.6);
+        /* Frosted glass: translucent light grey over a blur of the page behind it.
+           Raise the lightness (first three numbers) or opacity (last) to brighten it. */
+        background-color: rgb(218 224 229 / 0.72);
         -webkit-backdrop-filter: blur(12px) saturate(160%);
         backdrop-filter: blur(12px) saturate(160%);
         clip-path: inset(0 0 calc(100% - 3.5rem) 0 round 1.75rem);
@@ -253,7 +291,7 @@
 
     /* Solider while open, so the links stay easy to read over busy content */
     .site-nav.is-open {
-        background-color: rgba(214, 218, 221, 0.9);
+        background-color: rgb(232 235 238 / 0.92);
         clip-path: inset(0 round 1.75rem);
         transition-duration: 0.35s;
     }
@@ -508,6 +546,27 @@ html body :where(.btn:focus-visible)::before {
     }
 }
 
+/* Shine: a soft diagonal highlight that wipes left to right once per hover. It waits off the
+   left edge (cropped by the button's overflow: hidden) and only animates on the way in, so on
+   hover-out it snaps back unseen. z-index -1 puts it above the background but under the label
+   (.btn has isolation: isolate). Mouse-only, like the other hover effects. */
+.btn-roll::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.15) 50%, transparent 65%);
+    transform: translateX(-100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn-roll:hover::after {
+        transform: translateX(100%);
+        transition: transform 2s ease;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .btn-roll,
     .btn-roll-text:not(.is-split) > span,
@@ -519,6 +578,10 @@ html body :where(.btn:focus-visible)::before {
     html body .btn-roll-text > span,
     html body .btn-roll-text .btn-roll-char {
         transform: none;
+    }
+
+    .btn-roll::after {
+        display: none;
     }
 }
 
