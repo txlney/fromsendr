@@ -6,8 +6,8 @@
 const lenis = window.Lenis ? new Lenis({ autoRaf: true }) : null;
 
 // Site nav: on hover devices the panel is pure CSS (see .site-nav in styles.css).
-// Phones (below md) get a menu button that opens and closes it. Touch screens at
-// md+ have no hover or menu button, so there the first tap on the logo opens the
+// Phones and tablets get a menu button that opens and closes it. Any other device without
+// hover (rare: e.g. pen only) has no menu button, so there the first tap on the logo opens the
 // panel instead of navigating; a second tap follows the link. Tapping elsewhere
 // closes it. While open the page can't scroll (set on <html>, so it can't clash
 // with the work page modal's overflow-hidden lock on <body>).
@@ -15,7 +15,10 @@ const siteLogo = document.querySelector(".site-logo");
 const siteNav = document.getElementById("site-nav");
 const menuToggle = document.querySelector(".site-menu-toggle");
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-const isWide = window.matchMedia("(min-width: 768px)");
+// Phones and tablets (same query as the pill nav in styles.css). It asks about the main input,
+// so a touchscreen laptop still counts as desktop.
+const pillNav = window.matchMedia("(max-width: 1023.98px), (hover: none) and (pointer: coarse)");
+const siteCta = document.querySelector(".site-cta");
 
 const setNavOpen = (open) => {
     siteNav.classList.toggle("is-open", open);
@@ -32,7 +35,7 @@ menuToggle.addEventListener("click", () => {
 
 if (!canHover) {
     siteLogo.addEventListener("click", (event) => {
-        if (isWide.matches && !siteNav.classList.contains("is-open")) {
+        if (!pillNav.matches && !siteNav.classList.contains("is-open")) {
             event.preventDefault();
             setNavOpen(true);
         }
@@ -43,14 +46,14 @@ if (!canHover) {
 // doesn't also follow whatever link or button sits underneath it
 document.addEventListener("click", (event) => {
     if (!siteNav.classList.contains("is-open")) return;
-    if ([siteLogo, siteNav, menuToggle].some((el) => el.contains(event.target))) return;
+    if ([siteLogo, siteNav, menuToggle, siteCta].some((el) => el.contains(event.target))) return;
     event.preventDefault();
     event.stopPropagation();
     setNavOpen(false);
 }, true);
 
-// Leaving phone width with the menu open would leave the md+ panel dropped down
-isWide.addEventListener("change", () => setNavOpen(false));
+// Leaving the pill layout with the menu open would leave the desktop panel dropped down
+pillNav.addEventListener("change", () => setNavOpen(false));
 
 // In-page links (Services and Contact on the home page) don't load a new page,
 // so close the panel ourselves; blurring stops :focus-within holding it open
@@ -61,13 +64,18 @@ siteNav.addEventListener("click", (event) => {
     link.blur();
 });
 
+// "Book a call" stays in the bar while the menu is open: close the menu as it follows its link
+siteCta.addEventListener("click", () => {
+    if (siteNav.classList.contains("is-open")) setNavOpen(false);
+});
+
 document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const wasOpen = siteNav.classList.contains("is-open");
     setNavOpen(false);
     if (siteNav.contains(document.activeElement)) document.activeElement.blur();
     // On phones, hand focus back to the menu button rather than dropping it to the page
-    if (wasOpen && !isWide.matches) menuToggle.focus();
+    if (wasOpen && pillNav.matches) menuToggle.focus();
 });
 
 // The nav links use the same letter roll as the buttons below. Their HTML is just the plain
@@ -101,32 +109,54 @@ document.querySelectorAll(".btn-roll-text").forEach((text) => {
     text.classList.add("is-split");
 });
 
-// Process steps (index): from md, each card's header is a disclosure button. Clicking, tapping
-// or Enter/Space toggles the description (mouse users also get it on hover, pure CSS). Below md
-// every description is shown (styles.css), so the buttons report expanded and leave the tab order.
-const processButtons = document.querySelectorAll(".process-step-button");
+// FAQ (index): slide answers open and shut, one open at a time. Done here rather than in CSS
+// because animating to an automatic height only works in some browsers. Without JS the native
+// <details name="faq"> still works, it just snaps.
+const faqItems = document.querySelectorAll("#faq details");
+const faqReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const faqAnimations = new Map();
 
-const syncProcessSteps = () => {
-    processButtons.forEach((button) => {
-        button.closest(".process-step").classList.remove("is-open");
-        button.setAttribute("aria-expanded", String(!isWide.matches));
-        button.tabIndex = isWide.matches ? 0 : -1;
-    });
+const setFaqOpen = (item, open) => {
+    const answer = item.querySelector(".faq-answer");
+    // Start from the current height, so clicking mid-slide reverses smoothly
+    const from = item.open ? answer.getBoundingClientRect().height : 0;
+    faqAnimations.get(item)?.cancel();
+
+    item.classList.toggle("is-closing", !open);
+    if (open) item.open = true;
+    const to = open ? answer.getBoundingClientRect().height : 0;
+
+    const animation = answer.animate(
+        { height: [`${from}px`, `${to}px`] },
+        {
+            duration: faqReducedMotion.matches ? 0 : 450,
+            easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+            fill: "forwards",
+        }
+    );
+    faqAnimations.set(item, animation);
+    animation.onfinish = () => {
+        faqAnimations.delete(item);
+        if (!open) {
+            item.open = false;
+            item.classList.remove("is-closing");
+        }
+        animation.cancel(); // back to automatic height, so the answer can rewrap on resize
+    };
 };
 
-processButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        if (!isWide.matches) return;
-        const open = button.getAttribute("aria-expanded") !== "true";
-        button.setAttribute("aria-expanded", String(open));
-        button.closest(".process-step").classList.toggle("is-open", open);
+faqItems.forEach((item) => {
+    // The shared name makes the browser snap the others shut; we slide them instead
+    item.removeAttribute("name");
+    item.querySelector("summary").addEventListener("click", (event) => {
+        event.preventDefault();
+        const open = !item.open || item.classList.contains("is-closing");
+        faqItems.forEach((other) => {
+            if (other !== item && other.open && !other.classList.contains("is-closing")) setFaqOpen(other, false);
+        });
+        setFaqOpen(item, open);
     });
 });
-
-if (processButtons.length) {
-    syncProcessSteps();
-    isWide.addEventListener("change", syncProcessSteps);
-}
 
 const typewriter = document.getElementById("typewriter");
 
@@ -223,6 +253,14 @@ const revealOnScroll = (section, items) => {
     }, { threshold: 0.15 });
     observer.observe(section);
 };
+
+// FAQ (index): the heading, the line under it, then the questions one after another. Watches the
+// grid inside the section, not the section itself, whose tall top padding would set it off early.
+const faqGrid = document.querySelector("#faq > div");
+if (faqGrid) {
+    const items = [...faqGrid.querySelectorAll("h2, h2 + p"), ...faqItems];
+    revealOnScroll(faqGrid, items.map((el, i) => [el, i]));
+}
 
 // Footer: the logo first, then each link column rising together (row by row), then the
 // divider and the bottom row. Works off the footer's structure, so every page's footer

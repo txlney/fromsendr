@@ -40,7 +40,7 @@ html.lenis body {
 }
 
 /* Reveal (script.js): elements that rise and fade in once when their section scrolls into
-   view (the footer). Only script.js adds .reveal, and only without prefers-reduced-motion,
+   view (the footer and the index FAQ). Only script.js adds .reveal, and only without prefers-reduced-motion,
    so without JS everything is simply visible. --reveal-i staggers them 60ms apart. Once the
    transition is over, script.js removes these classes again, so the element's own
    transitions (e.g. .footer-link's hover fade) come back. */
@@ -197,7 +197,7 @@ html.lenis body {
     }
 }
 
-/* Mobile menu button (phones only, md:hidden): two bars that cross into an X while open.
+/* Menu button (phones and tablets, desk:hidden): two bars that cross into an X while open.
    Fixed inside the right end of the pill below. */
 .site-menu-toggle {
     position: fixed;
@@ -245,14 +245,18 @@ html.lenis body {
     transform: rotate(-90deg);
 }
 
-/* Mobile (below Tailwind's md): a floating navy pill across the top, with the
+/* Phones and tablets: below 1024px, plus any device whose main input is a finger that can't
+   hover (an iPad in landscape; not a touchscreen laptop, whose main input is its trackpad).
+   The same query is in script.js (pillNav), the logo's <picture> on every page and, inverted,
+   Tailwind's `desk` screen (tailwind.config.js): change them together.
+   It's a floating light-grey pill across the top, with the
    full wordmark on the left and the menu button on the right. The pill is the
    nav itself, clipped to its top 3.5rem; opening it (.is-open, from the menu
    button in script.js) unclips it so it drops down into a card holding the
    links. Only .is-open opens it here, so the desktop hover/focus rules above
    (which move it with transform) do nothing visible at this size. This block
    comes after them so its transitions win. */
-@media (max-width: 767px) {
+@media (max-width: 1023.98px), (hover: none) and (pointer: coarse) {
     .site-logo {
         top: 0.75rem;
         left: 0.75rem;
@@ -261,7 +265,7 @@ html.lenis body {
         align-items: center;
         height: 3.5rem;
         padding: 0 1.25rem;
-        /* The pill is always navy behind it, so no blending needed */
+        /* The phone logo is the blue and black one (a <picture> source), shown as it is on the light pill */
         mix-blend-mode: normal;
     }
 
@@ -339,7 +343,7 @@ html.lenis body {
     }
 }
 
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
     .site-nav,
     .site-nav:focus-within,
     .site-nav.is-open,
@@ -393,7 +397,7 @@ html.lenis body {
 }
 
 /* The phone menu's card is light (see .site-nav above), so its links are navy there */
-@media (max-width: 767px) {
+@media (max-width: 1023.98px), (hover: none) and (pointer: coarse) {
     .nav-link,
     .nav-link:hover,
     .nav-link-selected {
@@ -594,6 +598,13 @@ html body .btn-sm {
     line-height: 1.25rem;
 }
 
+/* Silver button for secondary actions on navy (work page's "read the case study"), so blue
+   stays for booking a call */
+.btn-silver {
+    --btn-color: var(--color-navy);
+    --btn-bg: var(--color-silver);
+}
+
 /* Header booking button: fixed top-right, vertically centred on the logo (logo centre is
    1rem offset + 0.75rem padding + half its 2.34rem height, at md+; minus half the button's 2.5rem). Above the nav panel
    (z-40), so it stays put and readable when the panel drops down behind it. It's a sibling
@@ -603,6 +614,14 @@ html body .btn-sm {
     top: calc(2.92rem - 1.25rem);
     right: 2rem;
     z-index: 50;
+}
+
+/* In the phone/tablet pill (where it shows from md): inside the bar, left of the menu button */
+@media (max-width: 1023.98px), (hover: none) and (pointer: coarse) {
+    .site-cta {
+        top: 1.25rem;
+        right: 4.5rem;
+    }
 }
 
 /* The trailing arrow SVG inside a .btn */
@@ -640,32 +659,6 @@ html body .btn-sm {
     }
 }
 
-/* Index $36 donut: 36/37 of the ring is the return; the remaining sliver is the $1 invested */
-.return-donut {
-    background: conic-gradient(var(--color-blue) 350.27deg, var(--color-platinum) 0);
-}
-
-/* Bar charts: --target (inline style) is the fill width */
-.share-bar-fill {
-    width: var(--target);
-}
-
-/* Waffle charts (index "2% of sends / 37% of sales"): a 10x10 grid drawn in CSS instead of 100
-   spans. The mask cuts the element into rounded squares (each tile is a 0.8 square plus a 0.2 gap,
-   and 10 tiles span 9.8 squares' worth so the last gap falls outside). Behind it: platinum, then
-   --rows full rows of blue, then --rem blue squares on the next row (inline style, e.g.
-   `--rows: 3; --rem: 7` for 37). The element is square, so % works for both axes. */
-.waffle {
-    --tile: calc(100% / 9.8);
-    aspect-ratio: 1;
-    background:
-        linear-gradient(to bottom, transparent calc(var(--rows) * var(--tile)), var(--color-blue) 0 calc((var(--rows) + 1) * var(--tile)), transparent 0) 0 0 / calc(var(--rem) * var(--tile)) 100% no-repeat,
-        linear-gradient(to bottom, var(--color-blue) calc(var(--rows) * var(--tile)), transparent 0),
-        var(--color-platinum);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='8' height='8' rx='1.4'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--tile);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='8' height='8' rx='1.4'/%3E%3C/svg%3E") 0 0 / var(--tile) var(--tile);
-}
-
 /* Navy CTA card: soft blue glows in two corners. Gradients rather than blurred spans,
    because iOS Safari clips a blurred child to the card before blurring. Only
    background-image, so bg-navy still sets the colour underneath. */
@@ -675,167 +668,34 @@ html body .btn-sm {
         radial-gradient(14rem circle at calc(100% - 3rem) calc(100% - 3rem), rgb(45 125 210 / 0.2) 25%, transparent);
 }
 
-/* Process steps (index): each card shows only its number and title. The header is a disclosure
-   <button> whose ::after stretches over the whole card, so a click/tap anywhere toggles .is-open
-   (script.js, which also sets aria-expanded); with a mouse, hovering opens it too.
-   Animating grid-template-rows 0fr -> 1fr works in every browser, unlike height: auto.
-   The closed description is visibility: hidden (after the slide), so screen readers skip it too.
-   All of this is md+ only: on phones the steps are a plain list (see the max-width block below). */
-.process-step-button::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
+/* Index email row (#services): no visible scrollbar below lg, where it scrolls sideways; the
+   next email peeking in from the edge shows there's more */
+.email-row {
+    scrollbar-width: none;
 }
 
-.process-step-button:focus-visible {
-    outline: none;
+.email-row::-webkit-scrollbar {
+    display: none;
 }
 
-.process-step:has(.process-step-button:focus-visible) {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 2px;
+/* Index FAQ: script.js animates the answer's height, and marks an answer that is still
+   sliding shut with .is-closing (it keeps [open] until it's done, or it would vanish). The
+   + turns into an x on the same curve and duration as the slide. */
+.faq-list {
+    overflow-anchor: none;
 }
 
-.process-step-detail {
-    display: grid;
-    grid-template-rows: 0fr;
-}
-
-.process-step-detail > div {
+.faq-answer {
     overflow: hidden;
-    visibility: hidden;
 }
 
-/* The open card turns navy with paper text and its number badge flips to silver with navy
-   text (these selectors outrank the Tailwind bg-platinum / bg-navy / text-stone / border-silver
-   classes on the card and its badge) */
-.process-step.is-open .process-step-detail {
-    grid-template-rows: 1fr;
-}
-
-.process-step.is-open .process-step-detail > div {
-    visibility: visible;
-}
-
-.process-step.is-open {
-    background-color: var(--color-navy);
-    color: var(--color-paper);
-}
-
-.process-step.is-open .process-step-number {
-    background-color: var(--color-silver);
-    color: var(--color-navy);
-}
-
-.process-step.is-open p {
-    color: rgb(253 253 253 / 0.85);
-}
-
-.process-step.is-open .process-step-toggle {
+#faq details[open]:not(.is-closing) .faq-icon {
     transform: rotate(45deg);
-    border-color: rgb(253 253 253 / 0.5);
-    color: var(--color-paper);
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
-    .process-step:hover .process-step-detail {
-        grid-template-rows: 1fr;
-    }
-
-    .process-step:hover .process-step-detail > div {
-        visibility: visible;
-    }
-
-    .process-step:hover {
-        background-color: var(--color-navy);
-        color: var(--color-paper);
-    }
-
-    .process-step:hover .process-step-number {
-        background-color: var(--color-silver);
-        color: var(--color-navy);
-    }
-
-    .process-step:hover p {
-        color: rgb(253 253 253 / 0.85);
-    }
-
-    .process-step:hover .process-step-toggle {
-        transform: rotate(45deg);
-        border-color: rgb(253 253 253 / 0.5);
-        color: var(--color-paper);
-    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .process-step,
-    .process-step p,
-    .process-step-number {
-        transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .process-step-detail {
-        transition: grid-template-rows 0.3s ease;
-    }
-
-    /* Hide only once the slide has finished closing */
-    .process-step-detail > div {
-        transition: visibility 0s linear 0.3s;
-    }
-
-    .process-step.is-open .process-step-detail > div {
-        transition: none;
-    }
-
-    .process-step-toggle {
-        transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-}
-
-@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .process-step:hover .process-step-detail > div {
-        transition: none;
-    }
-}
-
-/* Phones: no disclosure, every description is shown (the + is hidden with md:flex, and
-   script.js sets aria-expanded="true" and takes the button out of the tab order here) */
-@media (max-width: 767px) {
-    .process-step-detail {
-        grid-template-rows: 1fr;
-    }
-
-    .process-step-detail > div {
-        visibility: visible;
-    }
-
-    .process-step-button {
-        pointer-events: none;
-    }
-}
-
-/* Index FAQ: the open answer tucks up 0.5rem into the summary's bottom padding. It's
-   done here rather than with -mt-2 on the answer, which the overflow clip below would cut off. */
-#faq details[open]::details-content {
-    margin-top: -0.5rem;
-}
-
-/* Answers slide open/closed instead of snapping. Animating to height:auto needs
-   interpolate-size (Chrome/Edge only for now); other browsers just snap as before. */
-@media (prefers-reduced-motion: no-preference) {
-    #faq details {
-        interpolate-size: allow-keywords;
-    }
-
-    #faq details::details-content {
-        block-size: 0;
-        overflow: hidden;
-        transition: block-size 0.3s ease, margin-top 0.3s ease, content-visibility 0.3s allow-discrete;
-    }
-
-    #faq details[open]::details-content {
-        block-size: auto;
+    .faq-icon {
+        transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 }
 
@@ -1007,4 +867,34 @@ html body .btn-sm {
         width: 16rem;
         height: 30rem;
     }
+}
+
+/* Touch screens: the cards don't scroll themselves, so a swipe over them always moves the page
+   or the row; tapping one opens the full email instead (work.js). The hint text matches. */
+.archive-hint-touch {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .archive-card {
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .archive-hint-mouse {
+        display: none;
+    }
+
+    .archive-hint-touch {
+        display: inline;
+    }
+}
+
+/* Subtle film grain, on every page's body and full-width paper sections. The tile is
+   black and white specks whose own transparency sets the strength, so it needs no
+   blend mode or overlay: those would create a stacking context (see .site-logo)
+   and put grain over the text and images. */
+.grain {
+    background-image: url("images/grain.webp");
+    background-size: 256px 256px;
 }

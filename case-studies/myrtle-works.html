@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/favicon-v4.png">
+  <title>Myrtle Works: 53% of Black Friday revenue from email | FromSendr</title>
+  <meta name="description" content="How we built six automated email flows and an eight-email Black Friday campaign for Myrtle Works, a new UK menswear brand.">
+
+  <!-- Open Graph: the title, description and image shown when a link to this page is shared (Slack, iMessage, LinkedIn...). og:url/og:image must be absolute URLs -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FromSendr">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Myrtle Works: 53% of Black Friday revenue from email | FromSendr">
+  <meta property="og:description" content="How we built six automated email flows and an eight-email Black Friday campaign for Myrtle Works, a new UK menswear brand.">
+  <link rel="canonical" href="https://fromsendr.com/case-studies/myrtle-works">
+  <meta property="og:url" content="https://fromsendr.com/case-studies/myrtle-works">
+  <meta property="og:image" content="https://fromsendr.com/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FromSendr: email marketing for e-commerce brands">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Built from tailwind.input.css + tailwind.config.js; must stay after styles.css -->
+  <link rel="stylesheet" href="/tailwind.css">
+</head>
+
+<body class="grain bg-platinum text-ink font-sans antialiased">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ========== NAV (same as index.html) ========== -->
+  <!-- Desktop: only the logo shows by default; hovering it drops the nav panel down. Phones and tablets (below lg, or any finger-only device): a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
+  <a href="/" class="site-logo" aria-label="FromSendr home">
+    <!-- The full wordmark: blue and black in the phone/tablet pill; on desktop, white and clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
+    <span class="site-logo-mark"><picture><source media="(max-width: 1023.98px), (hover: none) and (pointer: coarse)" srcset="/images/wordmark-dark-nav.webp"><img src="/images/wordmark-platinum-nav.png" alt=""></picture></span>
+  </a>
+  <!-- Phones and tablets: opens and closes the nav (script.js) -->
+  <button type="button" class="site-menu-toggle desk:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+    <span class="site-menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 desk:flex-row desk:items-end desk:flex-wrap desk:justify-center desk:gap-y-4 desk:gap-x-24 xl:gap-x-32 text-base desk:text-sm font-bold lowercase" aria-label="Main navigation">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/work" class="nav-link-selected">Work</a>
+    <a href="/about" class="nav-link">About</a>
+    <!-- Phones: a booking button at the bottom of the menu (the fixed .site-cta below is md+ only) -->
+    <a href="/#contact" class="btn btn-sm btn-roll md:hidden mt-2 w-full justify-center font-normal normal-case"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
+  </nav>
+  <!-- Always-visible booking button, top-right on md+ (on every page). Sits above the nav panel, see .site-cta -->
+  <a href="/#contact" class="btn btn-sm btn-roll site-cta hidden md:inline-flex"><span class="btn-roll-text"><span>book a call</span><span aria-hidden="true">book a call</span></span></a>
+
+  <main id="main">
+  <!-- ========== INTRO ========== -->
+  <header class="grain bg-paper">
+    <div class="mx-auto max-w-6xl px-6 md:px-10 pt-28 md:pt-32 pb-14 md:pb-20 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16 items-center">
+      <div>
+        <h1 class="text-balance font-display text-4xl md:text-[2.75rem] leading-[1.08] text-navy">Myrtle Works: <span class="font-semibold text-blue">53%</span> of black friday revenue from email</h1>
+        <p class="mt-6 text-stone text-base md:text-lg max-w-xl leading-relaxed">How a new menswear brand went into its first Black Friday with six automated flows and an eight-email campaign behind it.</p>
+        <ul class="mt-8 flex flex-wrap gap-2 border-t border-ink/10 pt-6 text-xs md:text-sm text-stone">
+          <li class="rounded-full border border-ink/20 px-3 py-1">Menswear</li>
+          <li class="rounded-full border border-ink/20 px-3 py-1">Automated flows</li>
+          <li class="rounded-full border border-ink/20 px-3 py-1">Black Friday campaign</li>
+        </ul>
+      </div>
+      <img src="/images/work/myrtle-hero.webp" alt="Myrtle Works jacket, cap, T-shirt and jeans hanging on a rail" width="1200" height="960" decoding="async" class="w-full aspect-[5/4] object-cover rounded-[1rem]">
+    </div>
+  </header>
+
+  <!-- ========== CASE STUDY ========== -->
+  <!-- lg+: the booking card stays in view on the left while the write-up scrolls. Hidden below lg, where the CTA after the write-up does the job -->
+  <div class="mx-auto max-w-6xl px-6 md:px-10 pt-12 md:pt-20 lg:pb-28">
+    <div class="grid gap-6 lg:grid-cols-[17rem_1fr] items-start">
+
+      <article class="min-w-0 lg:order-2 bg-paper rounded-[1rem] text-stone text-base leading-relaxed">
+          <div class="grid divide-y divide-ink/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+            <div class="flex items-baseline gap-4 sm:block p-5 md:p-8">
+              <span class="block w-24 shrink-0 sm:w-auto font-display font-semibold text-3xl md:text-4xl leading-none text-navy">53%</span>
+              <span class="block sm:mt-2 text-sm leading-snug text-stone">of Black Friday revenue came from email</span>
+            </div>
+            <div class="flex items-baseline gap-4 sm:block p-5 md:p-8">
+              <span class="block w-24 shrink-0 sm:w-auto font-display font-semibold text-3xl md:text-4xl leading-none text-navy">+100%</span>
+              <span class="block sm:mt-2 text-sm leading-snug text-stone">welcome flow revenue, against their previous one</span>
+            </div>
+            <div class="flex items-baseline gap-4 sm:block p-5 md:p-8">
+              <span class="block w-24 shrink-0 sm:w-auto font-display font-semibold text-3xl md:text-4xl leading-none text-navy">6</span>
+              <span class="block sm:mt-2 text-sm leading-snug text-stone">automated flows built</span>
+            </div>
+          </div>
+        <div class="px-5 md:px-8">
+          <section id="the-brand" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the brand</h2>
+            <p class="mt-4"><a href="https://www.myrtle-works.com" target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-stone/40 hover:decoration-ink">Myrtle Works</a> makes menswear inspired by vintage workwear and classic sportswear: heavyweight jersey, denim, overshirts and jackets.</p>
+            <p class="mt-4">In their words: "Rooted in the past. Made for now."</p>
+          </section>
+          <section id="the-challenge" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the challenge</h2>
+            <ul class="mt-4 list-disc pl-5 space-y-2 marker:text-blue">
+              <li>A new shop, opened earlier in the year, heading into its first Black Friday</li>
+              <li>A small team, with limited time and resources to put into email</li>
+              <li>A welcome series already running, but the rest of the customer journey still to cover</li>
+            </ul>
+          </section>
+          <section id="the-goal" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the goal</h2>
+            <ul class="mt-4 list-disc pl-5 space-y-2 marker:text-blue">
+              <li>Generate more revenue from automated flows</li>
+              <li>Have an email ready for each key moment, from a first browse to a customer who's gone quiet</li>
+              <li>Make the most of Black Friday, starting with the people already on the list</li>
+            </ul>
+          </section>
+          <section id="the-strategy" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the strategy</h2>
+            <ul class="mt-4 list-disc pl-5 space-y-2 marker:text-blue">
+              <li>Reward subscribers first, before the sale opened to everyone else</li>
+              <li>Keep it personal and friendly, like hearing from the people behind the brand</li>
+              <li>Keep it simple: each email does its one job, and that's it</li>
+              <li>Keep it light-hearted, never pushy</li>
+            </ul>
+          </section>
+          <section id="the-execution" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the execution</h2>
+            <p class="mt-4"><strong class="font-semibold text-ink">Black Friday:</strong> eight emails, planned, written and designed by us, and sent over two weeks.</p>
+            <p class="mt-4"><strong class="font-semibold text-ink">Six automated flows:</strong></p>
+            <ul class="mt-4 list-disc pl-5 space-y-2 marker:text-blue">
+              <li><strong class="font-semibold text-ink">Welcome:</strong> introduces the brand, with £10 off a first order</li>
+              <li><strong class="font-semibold text-ink">Browse abandonment:</strong> follows up when someone looks at a product and leaves</li>
+              <li><strong class="font-semibold text-ink">Abandoned cart:</strong> reminds shoppers what's in their basket</li>
+              <li><strong class="font-semibold text-ink">Abandoned checkout:</strong> picks up with people who didn't finish paying</li>
+              <li><strong class="font-semibold text-ink">Post-purchase:</strong> checks in after an order and asks for a review</li>
+              <li><strong class="font-semibold text-ink">Win-back:</strong> gets back in touch with customers who haven't ordered for a while</li>
+            </ul>
+          </section>
+          <section id="the-results" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the results</h2>
+            <ul class="mt-4 list-disc pl-5 space-y-2 marker:text-blue">
+              <li><strong class="font-semibold text-ink">53%</strong> of Black Friday revenue attributed to email</li>
+              <li><strong class="font-semibold text-ink">+100%</strong> revenue from the new welcome flow, compared with the one it replaced</li>
+              <li>A full set of flows now running in the background</li>
+            </ul>
+          </section>
+          <section id="the-emails" class="scroll-mt-8 border-t border-ink/10 py-8 md:py-10">
+            <h2 class="font-display text-xl md:text-2xl text-ink">the emails</h2>
+            <div class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-6">
+              <article data-work-item data-title="Black Friday early access: Myrtle Works" data-full="/images/work/myrtle-bf-1-full.webp">
+                <button type="button" data-open-email class="email-preview w-full md:h-[28rem] text-left" aria-label="View full email: Black Friday early access">
+                  <img src="/images/work/myrtle-bf-1-full-thumb.webp" alt="Preview of the full email: Black Friday early access" loading="lazy" decoding="async">
+                  <span class="email-preview-cta">View full email</span>
+                </button>
+                <p class="mt-3 text-sm">Black Friday: early access</p>
+              </article>
+              <article data-work-item data-title="Black Friday launch: Myrtle Works" data-full="/images/work/myrtle-bf-5-full.webp">
+                <button type="button" data-open-email class="email-preview w-full md:h-[28rem] text-left" aria-label="View full email: Black Friday launch">
+                  <img src="/images/work/myrtle-bf-5-full-thumb.webp" alt="Preview of the full email: Black Friday launch" loading="lazy" decoding="async">
+                  <span class="email-preview-cta">View full email</span>
+                </button>
+                <p class="mt-3 text-sm">Black Friday: the launch</p>
+              </article>
+              <article data-work-item data-title="Welcome: Myrtle Works" data-full="/images/work/myrtle-welcome-full.webp">
+                <button type="button" data-open-email class="email-preview w-full md:h-[28rem] text-left" aria-label="View full email: Welcome">
+                  <img src="/images/work/myrtle-welcome-full-thumb.webp" alt="Preview of the full email: Welcome" loading="lazy" decoding="async">
+                  <span class="email-preview-cta">View full email</span>
+                </button>
+                <p class="mt-3 text-sm">Welcome flow, email 1</p>
+              </article>
+              <article data-work-item data-title="Post-purchase: Myrtle Works" data-full="/images/work/myrtle-post-purchase-full.webp">
+                <button type="button" data-open-email class="email-preview w-full md:h-[28rem] text-left" aria-label="View full email: Post-purchase">
+                  <img src="/images/work/myrtle-post-purchase-full-thumb.webp" alt="Preview of the full email: Post-purchase" loading="lazy" decoding="async">
+                  <span class="email-preview-cta">View full email</span>
+                </button>
+                <p class="mt-3 text-sm">Post-purchase flow, email 3</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <aside class="hidden lg:block lg:order-1 lg:sticky lg:top-24 cta-glow overflow-hidden bg-navy text-paper rounded-[1rem] p-6 md:p-8" aria-label="Book a call">
+        <div class="relative">
+          <h2 class="font-display text-xl md:text-2xl">want emails like these for your brand?</h2>
+          <p class="mt-3 text-sm text-paper/80 leading-relaxed">Book a free call and we'll talk through what we'd design for you first.</p>
+          <a href="/#contact" class="btn btn-sm btn-roll mt-6 w-full justify-center"><span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span></a>
+          <p class="mt-6 border-t border-paper/15 pt-4 text-xs text-silver">Prefer email?<br><a href="mailto:jake@fromsendr.com" class="text-sm text-paper hover:underline">jake@fromsendr.com</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========== CTA (below lg only: from lg the sticky booking card does this job) ========== -->
+  <section class="lg:hidden px-6 md:px-10 py-16 md:py-28">
+    <!-- Call to action: the same pill-shaped card as index.html's mid-page CTA (heading and copy left, .btn-roll button right from md; stacked and centred on phones) -->
+    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col lg:flex-row lg:justify-between items-center gap-6 md:gap-8 lg:gap-12 px-5 py-7 md:py-14 lg:py-16 lg:px-24 bg-navy rounded-[1rem] md:rounded-[1.5rem] lg:rounded-full shadow-xl overflow-hidden">
+      <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+        <h2 class="font-display text-xl md:text-3xl text-paper">want emails like these for your brand?</h2>
+        <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call and we'll talk through what we'd design for you first.</p>
+      </div>
+      <a href="/#contact" class="btn btn-roll relative shrink-0 w-full max-w-xs md:w-auto">
+        <span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span>
+      </a>
+    </div>
+  </section>
+  </main>
+
+  <!-- ========== FULL EMAIL MODAL ========== -->
+  <dialog id="email-modal" data-lenis-prevent aria-labelledby="email-modal-title" class="m-auto w-[min(86vw,38rem)] max-h-[90vh] p-0 bg-paper rounded-[1rem] shadow-2xl backdrop:bg-navy/60">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-2 bg-navy pl-6 pr-2 py-1.5 text-platinum">
+      <span id="email-modal-title" class="font-sans text-lg"></span>
+      <button type="button" id="email-modal-close" class="flex items-center justify-center h-11 w-11 shrink-0 text-xl leading-none md:hover:rotate-90 md:duration-200" aria-label="Close">&#x2715;</button>
+    </div>
+    <div id="email-modal-body" class="max-h-[80vh] overflow-y-auto p-4 bg-paperdark"></div>
+  </dialog>
+
+  <!-- ========== FOOTER (same as index.html) ========== -->
+  <footer class="mx-auto px-6 md:px-10 py-8 text-sm bg-ink border-t-2 border-blue text-stone flex flex-col gap-12">
+    <div class="flex justify-between">
+      <div class="flex flex-col justify-start gap-8">
+        <img src="/images/wordmark-platinum-footer.webp" alt="FromSendr" width="400" height="108" loading="lazy" decoding="async" class="w-24 sm:w-32 md:w-48">
+      </div>
+      <div class="flex justify-end gap-20">
+        <div class="flex flex-col gap-4 text-xs text-right md:text-left md:text-sm">
+          <a href="/" class="footer-link">Home</a>
+          <a href="/#services" class="footer-link">Services</a>
+          <a href="/work" class="footer-link">Work</a>
+          <a href="/about" class="footer-link">About</a>
+          <a href="/#contact" class="footer-link">Contact</a>
+        </div>
+        <div class="hidden md:flex flex-col gap-4 text-xs md:text-sm">
+          <a href="/#faq" class="footer-link">FAQs</a>
+          <a href="/#statistics" class="footer-link">Email statistics</a>
+          <a href="/#process" class="footer-link">Our process</a>
+          <a href="/#booking" class="footer-link">Book a call</a>
+        </div>
+        <div class="hidden lg:flex flex-col gap-4 text-xs md:text-sm">
+          <a href="https://www.instagram.com/fromsendr/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="h-[1px] bg-silver/20"></div>
+    <div class="flex justify-between text-xs md:text-sm">
+      <span class="flex flex-wrap gap-x-3 md:gap-x-6 gap-y-2"><span>© 2026 FromSendr</span><a href="/privacy" class="footer-link">Privacy policy</a><a href="/terms" class="footer-link">Terms of use</a></span>
+      <div class="flex gap-6">
+        <a href="https://www.instagram.com/fromsendr/" target="_blank" rel="noopener noreferrer" class="footer-link" title="Instagram" aria-label="FromSendr on Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/lenis.min.js"></script>
+  <script src="/script.js"></script>
+  <script src="/work.js"></script>
+</body>
+</html>

@@ -30,21 +30,21 @@
   <link rel="stylesheet" href="tailwind.css">
 </head>
 
-<body class="bg-platinum text-ink font-sans antialiased">
+<body class="grain bg-platinum text-ink font-sans antialiased">
 
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ========== NAV (same as index.html) ========== -->
-  <!-- md+: only the logo shows by default; hovering it (or tapping, on touch) drops the nav panel down. Phones: a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
+  <!-- Desktop: only the logo shows by default; hovering it drops the nav panel down. Phones and tablets (below lg, or any finger-only device): a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
   <a href="/" class="site-logo" aria-label="FromSendr home">
-    <!-- The full wordmark, clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
-    <span class="site-logo-mark"><img src="images/wordmark-platinum-nav.png" alt=""></span>
+    <!-- The full wordmark: blue and black in the phone/tablet pill; on desktop, white and clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
+    <span class="site-logo-mark"><picture><source media="(max-width: 1023.98px), (hover: none) and (pointer: coarse)" srcset="images/wordmark-dark-nav.webp"><img src="images/wordmark-platinum-nav.png" alt=""></picture></span>
   </a>
-  <!-- Phones only: opens and closes the nav (script.js) -->
-  <button type="button" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+  <!-- Phones and tablets: opens and closes the nav (script.js) -->
+  <button type="button" class="site-menu-toggle desk:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
     <span class="site-menu-icon" aria-hidden="true"></span>
   </button>
-  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold lowercase" aria-label="Main navigation">
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 desk:flex-row desk:items-end desk:flex-wrap desk:justify-center desk:gap-y-4 desk:gap-x-24 xl:gap-x-32 text-base desk:text-sm font-bold lowercase" aria-label="Main navigation">
     <a href="/" class="nav-link">Home</a>
     <a href="/work" class="nav-link-selected">Work</a>
     <a href="/about" class="nav-link">About</a>
@@ -62,17 +62,17 @@
       <p class="mt-6 text-silver text-sm md:text-lg max-w-xl mx-auto">Campaigns and flows we've designed for e-commerce brands. Open any email to read it in full.</p>
     </div>
     <div class="mx-auto max-w-6xl px-6 md:px-10 mt-12 md:mt-16 h-40 md:h-72 overflow-hidden grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-5" aria-hidden="true">
-      <img src="images/work/wild-full-thumb.webp" alt="" decoding="async" class="w-full h-[28rem] object-cover object-top rounded-t-xl">
-      <img src="images/work/moonjuice-full-thumb.webp" alt="" decoding="async" class="w-full h-[28rem] object-cover object-top rounded-t-xl mt-8 md:mt-12">
-      <img src="images/work/bucs-full-thumb.webp" alt="" decoding="async" class="w-full h-[28rem] object-cover object-top rounded-t-xl mt-3 md:mt-4">
-      <img src="images/work/nutandnoggin-full-thumb.webp" alt="" decoding="async" class="w-full h-[28rem] object-cover object-top rounded-t-xl hidden md:block md:mt-10">
-      <img src="images/work/replab-1-full-thumb.webp" alt="" decoding="async" class="w-full h-[28rem] object-cover object-top rounded-t-xl hidden md:block md:mt-2">
+      <img src="images/work/myrtle-welcome-full-thumb.webp" alt="" decoding="async" class="w-full h-auto self-start rounded-t-xl">
+      <img src="images/work/moonjuice-full-thumb.webp" alt="" decoding="async" class="w-full h-auto self-start rounded-t-xl mt-8 md:mt-12">
+      <img src="images/work/bucs-full-thumb.webp" alt="" decoding="async" class="w-full h-auto self-start rounded-t-xl mt-3 md:mt-4">
+      <img src="images/work/wild-full-thumb.webp" alt="" decoding="async" class="w-full h-auto self-start rounded-t-xl hidden md:block md:mt-10">
+      <img src="images/work/replab-1-full-thumb.webp" alt="" decoding="async" class="w-full h-auto self-start rounded-t-xl hidden md:block md:mt-2">
     </div>
   </header>
 
   <!-- ========== PROJECTS ========== -->
   <section id="selected-work" class="scroll-mt-8 mx-auto max-w-6xl px-6 md:px-10 pt-16 md:pt-24 pb-20 md:pb-28">
-    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-ink/10 pb-6 mb-4">
+    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between border-b border-ink/10 pb-6 mb-10 md:mb-14">
       <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">selected work</h2>
       <!-- Colour key for the card labels below: flows navy, campaigns blue -->
       <p class="hidden sm:flex flex-wrap gap-x-5 gap-y-2 text-xs md:text-sm uppercase tracking-[0.2em] text-stone">
@@ -80,39 +80,41 @@
         <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue"></span>Campaigns</span>
       </p>
     </div>
-    <p class="mb-10 md:mb-14 text-xs md:text-sm text-stone">Concept work: these emails were designed to show what we do, and weren't commissioned by the brands featured.</p>
+    <!-- Featured client project (links to its case study): preview left, write-up right on desktop -->
+    <article id="featured" data-work-item data-title="Black Friday launch: Myrtle Works" data-full="images/work/myrtle-bf-5-full.webp" class="scroll-mt-8 grid md:grid-cols-2 gap-y-4 bg-navy rounded-[1rem] text-platinum shadow-2xl">
+      <div class="p-4 md:p-10">
+        <button type="button" data-open-email class="email-preview w-full h-[24rem] md:h-[34rem] text-left" aria-label="View full email: Myrtle Works Black Friday launch">
+          <img src="images/work/myrtle-bf-5-full-thumb.webp" alt="Preview of the full email: Myrtle Works Black Friday launch" class="rounded-[0.3rem]" loading="lazy" decoding="async">
+          <span class="email-preview-cta">View full email</span>
+        </button>
+      </div>
+      <div class="flex flex-col justify-center px-6 pb-10 md:p-12 md:pl-2">
+        <p class="flex flex-wrap items-center gap-3 text-xs md:text-sm uppercase tracking-[0.2em] text-silver">
+          <span class="bg-orange text-paper rounded-full px-3 py-1 font-semibold tracking-wider">Featured</span>
+          Client work
+        </p>
+        <h3 class="font-display text-3xl md:text-4xl mt-3 text-platinum">Myrtle Works</h3>
+        <p class="text-sm md:text-base text-silver mt-5 md:mt-8 leading-relaxed">
+          Six automated flows and an eight-email Black Friday campaign for a new menswear label inspired by vintage workwear.
+        </p>
+        <dl class="mt-8 md:mt-10 grid grid-cols-2 items-end gap-4 border-t border-paper/15 pt-6">
+          <div>
+            <dt class="text-[0.65rem] md:text-xs uppercase tracking-widest text-silver">Black Friday revenue from email</dt>
+            <dd class="text-lg md:text-2xl mt-1">53%</dd>
+          </div>
+          <div>
+            <dt class="text-[0.65rem] md:text-xs uppercase tracking-widest text-silver">Automated flow revenue*</dt>
+            <dd class="text-lg md:text-2xl mt-1">+100%</dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-xs text-silver">*Compared with their previous automated flows.</p>
+        <a href="/case-studies/myrtle-works" class="btn btn-sm btn-roll btn-platinum mt-8 self-start"><span class="btn-roll-text"><span>read the case study</span><span aria-hidden="true">read the case study</span></span></a>
+      </div>
+    </article>
+
+    <p class="mt-14 md:mt-20 mb-8 md:mb-10 text-xs md:text-sm text-stone">Concept work: the emails from here down were designed to show what we do, and weren't commissioned by the brands featured.</p>
 
     <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 sm:gap-y-20 lg:grid-cols-3">
-
-      <!-- Featured project: spans the whole row; preview left, write-up right on desktop -->
-      <article id="featured" data-work-item data-title="Campaign: Wild" data-full="images/work/wild-full.webp" class="scroll-mt-8 col-span-2 lg:col-span-3 grid md:grid-cols-2 gap-y-4 bg-navy rounded-[1rem] text-platinum shadow-2xl">
-        <div class="p-4 md:p-10">
-          <button type="button" data-open-email class="email-preview w-full h-[24rem] md:h-[34rem] text-left" aria-label="View full email: Wild deodorant">
-            <img src="images/work/wild-full-thumb.webp" alt="Preview of the full email: Wild deodorant" class="rounded-[0.3rem]" loading="lazy" decoding="async">
-            <span class="email-preview-cta">View full email</span>
-          </button>
-        </div>
-        <div class="flex flex-col justify-center px-6 pb-10 md:p-12 md:pl-2">
-          <p class="flex flex-wrap items-center gap-3 text-xs md:text-sm uppercase tracking-[0.2em] text-silver">
-            <span class="bg-orange text-paper rounded-full px-3 py-1 font-semibold tracking-wider">Featured</span>
-            Product launch
-          </p>
-          <h3 class="font-display text-3xl md:text-4xl mt-3 text-platinum">Wild deodorant</h3>
-          <p class="text-sm md:text-base text-silver mt-5 md:mt-8 leading-relaxed">
-            A launch campaign for Wild's new summer scents: a hero image, a step-by-step guide to personalising your case, and several calls to action building towards subscribe-and-save.
-          </p>
-          <dl class="mt-8 md:mt-10 grid grid-cols-2 gap-4 border-t border-paper/15 pt-6">
-            <div>
-              <dt class="text-[0.65rem] md:text-xs uppercase tracking-widest text-silver">Type</dt>
-              <dd class="text-lg md:text-2xl mt-1">Campaign</dd>
-            </div>
-            <div>
-              <dt class="text-[0.65rem] md:text-xs uppercase tracking-widest text-silver">Industry</dt>
-              <dd class="text-lg md:text-2xl mt-1">Body care</dd>
-            </div>
-          </dl>
-        </div>
-      </article>
 
       <!-- Grid card -->
       <article data-work-item data-title="Campaign: RepLab" data-full="images/work/replab-1-full.webp">
@@ -143,17 +145,17 @@
         </div>
       </article>
 
-      <article data-work-item data-title="Campaign: Kenco" data-full="images/work/kenco-full.webp">
-        <button type="button" data-open-email class="email-preview w-full text-left" aria-label="View full email: Kenco">
-          <img src="images/work/kenco-full-thumb.webp" alt="Preview of the full email: Kenco" loading="lazy" decoding="async">
+      <article data-work-item data-title="Campaign: Wild" data-full="images/work/wild-full.webp">
+        <button type="button" data-open-email class="email-preview w-full text-left" aria-label="View full email: Wild">
+          <img src="images/work/wild-full-thumb.webp" alt="Preview of the full email: Wild" loading="lazy" decoding="async">
           <span class="email-preview-cta">View full email</span>
         </button>
         <div class="mt-5 hidden sm:flex items-center justify-between gap-4">
-          <h3 class="text-2xl font-semibold">Kenco</h3>
+          <h3 class="text-2xl font-semibold">Wild</h3>
           <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] whitespace-nowrap rounded-full px-3 py-1 bg-blue/10 text-blue">Campaign</p>
         </div>
         <div class="hidden sm:flex flex-col gap-2 mt-2 text-sm text-stone/80">
-          <p>An autumn flavours campaign that introduces new seasonal coffee blends.</p>
+          <p>A launch campaign for new summer scents, with a step-by-step guide to personalising your case.</p>
         </div>
       </article>
 
@@ -204,7 +206,7 @@
   <section id="archive" class="bg-navy text-paper py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6 md:px-10 mb-10 md:mb-14 flex flex-col gap-3 md:flex-row md:justify-between">
       <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">from the archive</h2>
-      <p class="text-xs md:text-sm text-paper/60 max-w-sm md:text-right">More of our designs. Drag or scroll sideways to browse, and scroll inside any email to read it.</p>
+      <p class="text-xs md:text-sm text-paper/60 max-w-sm md:text-right">More of our designs. <span class="archive-hint-mouse">Drag or scroll sideways to browse, and scroll inside any email to read it.</span><span class="archive-hint-touch">Swipe to browse, and tap any email to read it.</span></p>
     </div>
     <div class="archive-strip" data-lenis-prevent>
         <div class="archive-card"><img src="images/work/bucs-full-thumb.webp" class="w-full rounded-[0.7rem]" loading="lazy" decoding="async" alt="Tampa Bay Buccaneers welcome email"></div>
@@ -224,8 +226,8 @@
   <!-- ========== CTA ========== -->
   <section class="px-6 md:px-10 py-16 md:py-28">
     <!-- Call to action: the same pill-shaped card as index.html's mid-page CTA (heading and copy left, .btn-roll button right from md; stacked and centred on phones) -->
-    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col md:flex-row md:justify-between items-center gap-6 md:gap-12 px-5 py-7 md:py-16 md:px-24 bg-navy rounded-[1rem] md:rounded-full shadow-xl overflow-hidden">
-      <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
+    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col lg:flex-row lg:justify-between items-center gap-6 md:gap-8 lg:gap-12 px-5 py-7 md:py-14 lg:py-16 lg:px-24 bg-navy rounded-[1rem] md:rounded-[1.5rem] lg:rounded-full shadow-xl overflow-hidden">
+      <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
         <h2 class="font-display text-xl md:text-3xl text-paper">want emails like these for your brand?</h2>
         <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call and we'll talk through what we'd design for you first.</p>
       </div>
@@ -238,9 +240,9 @@
 
   <!-- ========== FULL EMAIL MODAL ========== -->
   <dialog id="email-modal" data-lenis-prevent aria-labelledby="email-modal-title" class="m-auto w-[min(86vw,38rem)] max-h-[90vh] p-0 bg-paper rounded-[1rem] shadow-2xl backdrop:bg-navy/60">
-    <div class="sticky top-0 z-10 flex items-center justify-between bg-navy px-6 py-3 text-platinum">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-2 bg-navy pl-6 pr-2 py-1.5 text-platinum">
       <span id="email-modal-title" class="font-sans text-lg"></span>
-      <button type="button" id="email-modal-close" class="text-xl leading-none md:hover:rotate-90 md:duration-200" aria-label="Close">&#x2715;</button>
+      <button type="button" id="email-modal-close" class="flex items-center justify-center h-11 w-11 shrink-0 text-xl leading-none md:hover:rotate-90 md:duration-200" aria-label="Close">&#x2715;</button>
     </div>
     <div id="email-modal-body" class="max-h-[80vh] overflow-y-auto p-4 bg-paperdark"></div>
   </dialog>

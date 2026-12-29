@@ -2,7 +2,7 @@
 // `content` lists every file whose class names should end up in tailwind.css:
 // the pages, plus the scripts that add classes at runtime (e.g. work.js).
 module.exports = {
-  content: ['./*.html', './script.js', './work.js'],
+  content: ['./*.html', './case-studies/*.html', './script.js', './work.js'],
   // hover: / group-hover: classes only apply on devices with a real hover (wrapped in
   // @media (hover: hover) and (pointer: fine)), so a tap on a phone doesn't leave them stuck on
   future: {
@@ -10,6 +10,11 @@ module.exports = {
   },
   theme: {
     extend: {
+      // desk: = the desktop hover nav; the exact opposite of the phone/tablet pill query in
+      // styles.css (1024px+ and not a finger-only device). Nav markup only.
+      screens: {
+        desk: { raw: '(min-width: 1024px) and (hover: hover), (min-width: 1024px) and (pointer: fine), (min-width: 1024px) and (pointer: none)' },
+      },
       colors: {
         paper: '#FAFAF8',
         paperdark: '#EFEFEA',

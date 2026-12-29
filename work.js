@@ -25,18 +25,19 @@ const buildFullEmail = (src, title) => {
     return img;
 };
 
+const openEmail = (src, title) => {
+    emailModalTitle.textContent = title;
+    emailModalBody.replaceChildren(buildFullEmail(src, title));
+    emailModal.showModal();
+    // Reset after showModal(): scrollTop does nothing on a hidden (display: none) dialog.
+    // Both are reset because the dialog itself can also scroll (header + body can exceed its max height).
+    emailModal.scrollTop = 0;
+    emailModalBody.scrollTop = 0;
+    document.body.classList.add("overflow-hidden");
+};
+
 document.querySelectorAll("[data-work-item]").forEach((item) => {
-    item.querySelector("[data-open-email]").addEventListener("click", () => {
-        const title = item.dataset.title;
-        emailModalTitle.textContent = title;
-        emailModalBody.replaceChildren(buildFullEmail(item.dataset.full, title));
-        emailModal.showModal();
-        // Reset after showModal(): scrollTop does nothing on a hidden (display: none) dialog.
-        // Both are reset because the dialog itself can also scroll (header + body can exceed its max height).
-        emailModal.scrollTop = 0;
-        emailModalBody.scrollTop = 0;
-        document.body.classList.add("overflow-hidden");
-    });
+    item.querySelector("[data-open-email]").addEventListener("click", () => openEmail(item.dataset.full, item.dataset.title));
 });
 
 const closeEmailModal = () => emailModal.close();
@@ -49,6 +50,25 @@ emailModal.addEventListener("close", () => {
     emailModalBody.replaceChildren();
     document.body.classList.remove("overflow-hidden");
 });
+
+// Archive on touch screens: the cards don't scroll there (styles.css), or a swipe that starts on
+// one would scroll the email instead of the page. Tapping a card opens it in the modal instead,
+// using the image it already shows (archive-only emails have no larger version).
+if (window.matchMedia("(pointer: coarse)").matches) {
+    document.querySelectorAll(".archive-card").forEach((card) => {
+        const img = card.querySelector("img");
+        const open = () => openEmail(img.src, img.alt);
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "View full email: " + img.alt);
+        card.tabIndex = 0;
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            open();
+        });
+    });
+}
 
 // Archive strip: click and drag to scroll with a mouse (touch and trackpads already scroll it
 // natively). Dragging only moves the row sideways; each email still scrolls with the wheel.

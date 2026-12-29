@@ -78,7 +78,7 @@
           {
             "@type": "Question",
             "name": "How soon will we see results?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Most clients see noticeable results within 60 days, with continued growth over time as we keep testing and optimising. We aim to have a new sign-up pop-up and your first core automations live within the first 14 days." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Most can expect noticeable results within 60 days, with continued growth over time as we keep testing and optimising. We aim to have a new sign-up pop-up and your first core automations live within the first 14 days." }
           }
         ]
       }
@@ -100,25 +100,21 @@
   <link rel="stylesheet" href="tailwind.css">
 </head>
 
-<body class="bg-platinum text-ink font-sans antialiased">
+<body class="grain bg-platinum text-ink font-sans antialiased">
 
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- ========== NAV ========== -->
-  <!-- md+: only the logo shows by default; hovering it (or tapping, on touch) drops the nav panel down. Phones: a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
+  <!-- Desktop: only the logo shows by default; hovering it drops the nav panel down. Phones and tablets (below lg, or any finger-only device): a floating pill with the logo and a menu button that drops it down. See .site-logo/.site-nav/.site-menu-toggle in styles.css -->
   <a href="/" class="site-logo" aria-label="FromSendr home">
-    <!-- The full wordmark, clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
-    <span class="hidden md:block site-logo-mark"><img src="images/wordmark-platinum-nav.png" alt=""></span>
+    <!-- The full wordmark: blue and black in the phone/tablet pill; on desktop, white and clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
+    <span class="site-logo-mark"><picture><source media="(max-width: 1023.98px), (hover: none) and (pointer: coarse)" srcset="images/wordmark-dark-nav.webp"><img src="images/wordmark-platinum-nav.png" alt=""></picture></span>
   </a>
-  <a href="/" class="site-logo" aria-label="FromSendr home">
-    <!-- The full wordmark, clipped to just the icon until the nav opens (see .site-logo-mark in styles.css) -->
-    <span class="md:hidden site-logo-mark"><img src="images/wordmark-dark.png" alt=""></span>
-  </a>
-  <!-- Phones only: opens and closes the nav (script.js) -->
-  <button type="button" class="site-menu-toggle md:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+  <!-- Phones and tablets: opens and closes the nav (script.js) -->
+  <button type="button" class="site-menu-toggle desk:hidden" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
     <span class="site-menu-icon" aria-hidden="true"></span>
   </button>
-  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 md:flex-row md:items-end md:flex-wrap md:justify-center md:gap-x-16 md:gap-y-4 lg:gap-x-32 text-base md:text-sm font-bold lowercase" aria-label="Main navigation">
+  <nav id="site-nav" class="site-nav flex flex-col items-start gap-6 desk:flex-row desk:items-end desk:flex-wrap desk:justify-center desk:gap-y-4 desk:gap-x-24 xl:gap-x-32 text-base desk:text-sm font-bold lowercase" aria-label="Main navigation">
     <a href="/" class="nav-link-selected">Home</a>
     <a href="/work" class="nav-link">Work</a>
     <a href="/about" class="nav-link">About</a>
@@ -185,170 +181,128 @@
   </div>
 
   <!-- ========== SERVICES ========== -->
-  <section id="services" class="scroll-mt-8 px-6 md:px-10 pt-8 pb-12 md:py-24">
-    <div class="mx-auto max-w-6xl mb-8 md:mb-16 flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
-      <div>
-        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">end to end email marketing</h2>
-      </div>
-      <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
-        <span class="sm:hidden">Many brands juggle a designer, a copywriter and someone who "does the Klaviyo stuff". We do all of it, and we keep everything aligned.</span>
-        <span class="hidden sm:inline">Many brands juggle a designer, a copywriter and someone who "does the Klaviyo stuff". We take care of everything, so the creative, the tech, and the strategy are all aligned.</span>
-      </p>
+  <!-- Real emails in the order a customer meets them. Below lg the row scrolls sideways and runs off the screen edge; from lg it's four columns. max-w-[77rem] is the usual 72rem plus this padding, so it lines up with the other sections -->
+  <section id="services" class="scroll-mt-8 pt-12 pb-20 md:py-32">
+    <div class="mx-auto max-w-[77rem] px-6 md:px-10">
+      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">end to end email marketing</h2>
+      <p class="mt-4 md:mt-6 max-w-2xl text-stone text-base md:text-lg leading-relaxed">From someone's first sign-up to the day they come back for more.</p>
     </div>
-    <div class="mx-auto max-w-6xl grid sm:grid-cols-2 sm:auto-rows-fr gap-3 sm:gap-4 md:gap-6">
-
-      <!-- One column on phones, alternating navy/paper (03 and 04 swap colours below sm); a checkerboard from sm -->
-      <!-- 01: copy and design -->
-      <article id="copy-design" class="scroll-mt-8 relative flex flex-col gap-2 md:gap-5 p-5 md:p-8 lg:p-10 bg-navy text-paper rounded-[1rem] overflow-hidden">
-        <!-- Phosphor "pen-nib" thin, inlined so the colour classes apply -->
-        <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20" fill="currentColor" aria-hidden="true"><path d="M244,92.68a11.93,11.93,0,0,0-3.51-8.48L171.8,15.51a12,12,0,0,0-17,0L125.78,44.56,66.92,66.63a12.06,12.06,0,0,0-7.63,9.26L36.05,215.34A4,4,0,0,0,40,220a4.89,4.89,0,0,0,.66-.05L180.1,196.7a12,12,0,0,0,9.27-7.62l22.07-58.86,29-29A11.92,11.92,0,0,0,244,92.68Zm-62.12,93.59a4,4,0,0,1-3.09,2.54L51.66,210l58.45-58.45a24,24,0,1,0-5.66-5.66L46,204.35,67.19,77.21a4,4,0,0,1,2.54-3.09L127,52.64,203.35,129ZM108,132a16,16,0,1,1,16,16A16,16,0,0,1,108,132ZM234.83,95.51,208,122.34,133.66,48l26.82-26.82a4,4,0,0,1,5.66,0l68.69,68.69a4,4,0,0,1,0,5.65Z"/></svg>
-        <div class="relative flex items-center gap-3 md:gap-4">
-          <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue text-paper font-display text-sm md:text-base">01</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">copy &amp; design</h3>
-        </div>
-        <p class="relative md:hidden text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">On-brand copy and mobile-first design, written and built to work together.</p>
-        <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
-          A good-looking email still needs a reason to click. We write in your brand's voice and design each layout around the message, so every email is easy to read and easy to act on.
-        </p>
-      </article>
-
-      <!-- 02: flows and automation -->
-      <article id="flows" class="scroll-mt-8 relative flex flex-col gap-2 md:gap-5 p-5 md:p-8 lg:p-10 bg-paper text-ink rounded-[1rem] overflow-hidden">
-        <!-- Phosphor "tree-structure" thin, inlined so the colour classes apply -->
-        <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-silver/30" fill="currentColor" aria-hidden="true"><path d="M160,108h48a12,12,0,0,0,12-12V48a12,12,0,0,0-12-12H160a12,12,0,0,0-12,12V68H128a20,20,0,0,0-20,20v36H68V112a12,12,0,0,0-12-12H24a12,12,0,0,0-12,12v32a12,12,0,0,0,12,12H56a12,12,0,0,0,12-12V132h40v36a20,20,0,0,0,20,20h20v20a12,12,0,0,0,12,12h48a12,12,0,0,0,12-12V160a12,12,0,0,0-12-12H160a12,12,0,0,0-12,12v20H128a12,12,0,0,1-12-12V88a12,12,0,0,1,12-12h20V96A12,12,0,0,0,160,108ZM60,144a4,4,0,0,1-4,4H24a4,4,0,0,1-4-4V112a4,4,0,0,1,4-4H56a4,4,0,0,1,4,4Zm96,16a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4v48a4,4,0,0,1-4,4H160a4,4,0,0,1-4-4Zm0-112a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V96a4,4,0,0,1-4,4H160a4,4,0,0,1-4-4Z"/></svg>
-        <div class="relative flex items-center gap-3 md:gap-4">
-          <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-navy text-paper font-display text-sm md:text-base">02</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">flows &amp; automation</h3>
-        </div>
-        <p class="relative md:hidden text-stone text-sm leading-relaxed pr-16 sm:pr-6">Automated emails that turn sign-ups into customers, around the clock.</p>
-        <p class="relative hidden md:block text-stone text-sm lg:text-base leading-relaxed max-w-sm">
-          Automated emails reach people at the moment they're most likely to buy, around the clock.
-          We plan, build and maintain the flows that turn sign-ups into customers and customers into regulars.
-        </p>
-      </article>
-
-      <!-- 03: campaign strategy -->
-      <article id="campaigns" class="scroll-mt-8 relative flex flex-col gap-2 md:gap-5 p-5 md:p-8 lg:p-10 bg-navy text-paper sm:bg-paper sm:text-ink rounded-[1rem] overflow-hidden">
-        <!-- Phosphor "calendar-dots" thin, inlined so the colour classes apply -->
-        <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20 sm:text-silver/30" fill="currentColor" aria-hidden="true"><path d="M208,36H180V24a4,4,0,0,0-8,0V36H84V24a4,4,0,0,0-8,0V36H48A12,12,0,0,0,36,48V208a12,12,0,0,0,12,12H208a12,12,0,0,0,12-12V48A12,12,0,0,0,208,36ZM48,44H76V56a4,4,0,0,0,8,0V44h88V56a4,4,0,0,0,8,0V44h28a4,4,0,0,1,4,4V84H44V48A4,4,0,0,1,48,44ZM208,212H48a4,4,0,0,1-4-4V92H212V208A4,4,0,0,1,208,212Zm-72-80a8,8,0,1,1-8-8A8,8,0,0,1,136,132Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,180,132ZM92,172a8,8,0,1,1-8-8A8,8,0,0,1,92,172Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,136,172Zm44,0a8,8,0,1,1-8-8A8,8,0,0,1,180,172Z"/></svg>
-        <div class="relative flex items-center gap-3 md:gap-4">
-          <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue sm:bg-navy text-paper font-display text-sm md:text-base">03</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">campaign strategy</h3>
-        </div>
-        <p class="relative md:hidden text-silver/85 sm:text-stone text-sm leading-relaxed pr-16 sm:pr-6">Campaigns planned around your launches, seasons and stock.</p>
-        <p class="relative hidden md:block text-stone text-sm lg:text-base leading-relaxed max-w-sm">
-          We plan your campaigns around your launches, seasons and stock, so every email has a clear reason to be sent, and your list hears from you often enough without tiring of you.
-        </p>
-      </article>
-
-      <!-- 04: deliverability and segmentation -->
-      <article id="deliverability" class="scroll-mt-8 relative flex flex-col gap-2 md:gap-5 p-5 md:p-8 lg:p-10 bg-paper text-ink sm:bg-navy sm:text-paper rounded-[1rem] overflow-hidden">
-        <!-- Phosphor "envelope-simple" thin, inlined so the colour classes apply -->
-        <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-silver/30 sm:text-blue/20" fill="currentColor" aria-hidden="true"><path d="M224,52H32a4,4,0,0,0-4,4V192a12,12,0,0,0,12,12H216a12,12,0,0,0,12-12V56A4,4,0,0,0,224,52Zm-10.28,8L128,138.57,42.28,60ZM216,196H40a4,4,0,0,1-4-4V65.09L125.3,147a4,4,0,0,0,5.4,0L220,65.09V192A4,4,0,0,1,216,196Z"/></svg>
-        <div class="relative flex items-center gap-3 md:gap-4">
-          <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-navy sm:bg-blue text-paper font-display text-sm md:text-base">04</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">deliverability</h3>
-        </div>
-        <p class="relative md:hidden text-stone sm:text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">A healthy sender reputation and segments that keep you out of spam.</p>
-        <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
-          Even the best email in the world is worthless in a spam folder. We keep your sender reputation healthy, your list clean, and segment your audience so each group only gets the emails they care about.
-        </p>
-      </article>
-
-      <!-- 05: A/B testing -->
-      <article id="ab-testing" class="scroll-mt-8 relative flex flex-col gap-2 md:gap-5 p-5 md:p-8 lg:p-10 bg-navy text-paper rounded-[1rem] overflow-hidden">
-        <!-- Phosphor "scales" thin, inlined so the colour classes apply -->
-        <svg viewBox="0 0 256 256" class="absolute -right-5 -bottom-5 w-28 md:-right-8 md:-bottom-8 md:w-48 lg:-right-10 lg:-bottom-10 lg:w-64 h-auto text-blue/20" fill="currentColor" aria-hidden="true"><path d="M235.71,134.51l-32-80h0a4,4,0,0,0-4.57-2.41L132,67V40a4,4,0,0,0-8,0V68.79L55.13,84.1a4,4,0,0,0-2.84,2.41h0v0h0l-32,80A4,4,0,0,0,20,168c0,20.4,22.08,28,36,28s36-7.6,36-28a4,4,0,0,0-.29-1.49L61.46,90.88,124,77V212H104a4,4,0,0,0,0,8h48a4,4,0,0,0,0-8H132V75.21l61.47-13.66-29.18,73A4,4,0,0,0,164,136c0,20.4,22.08,28,36,28s36-7.6,36-28A4,4,0,0,0,235.71,134.51ZM56,188c-7.15,0-27.37-3.56-28-19.27l28-70,28,70C83.37,184.44,63.15,188,56,188Zm144-32c-7.15,0-27.37-3.56-28-19.27l28-70,28,70C227.37,152.44,207.15,156,200,156Z"/></svg>
-        <div class="relative flex items-center gap-3 md:gap-4">
-          <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 shrink-0 rounded-full bg-blue text-paper font-display text-sm md:text-base">05</span>
-          <h3 class="text-lg leading-tight md:text-2xl md:leading-snug font-semibold">constant A/B testing</h3>
-        </div>
-        <p class="relative md:hidden text-silver/85 text-sm leading-relaxed pr-16 sm:pr-6">We test subject lines, layouts and send times to find what really works.</p>
-        <p class="relative hidden md:block text-silver/85 text-sm lg:text-base leading-relaxed max-w-sm">
-          Guesses about what will work are often wrong. We test everything, from subject lines and layouts to send times and offers, so decisions are based on what your audience actually does.
-        </p>
-      </article>
-
-      <!-- 06: fills the last cell of the grid -->
-      <a href="#contact" class="group hidden sm:flex flex-col justify-between gap-4 md:gap-6 p-5 md:p-8 lg:p-10 bg-paper text-ink rounded-[1rem]">
-        <span class="flex items-center justify-center h-8 w-8 md:h-10 md:w-10 rounded-full bg-navy text-paper font-display text-sm md:text-base">+</span>
-        <span>
-          <span class="block text-lg leading-tight md:text-2xl md:leading-snug font-semibold">want the lot?</span>
-          <span class="block mt-2 md:mt-4 text-sm md:text-base leading-relaxed text-stone max-w-sm">Most brands need all five. We'll show you where to start.</span>
-        </span>
-        <span class="flex items-center gap-2 text-sm md:text-base font-semibold text-ink">
-          book a call
-          <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-        </span>
+    <ul class="email-row mt-10 md:mt-16 mx-auto max-w-[77rem] flex lg:grid lg:grid-cols-4 gap-5 md:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-proximity scroll-px-6 md:scroll-px-10 px-6 md:px-10 pt-2 pb-6">
+        <li class="w-[68vw] max-w-[17rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+          <a href="/work" class="group block">
+            <img src="images/work/tops/bucs-top.webp" alt="Welcome email with a first-order offer" width="600" height="960" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover object-top rounded-[1rem] shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+            <h3 class="mt-6 text-xl font-semibold text-ink">welcome</h3>
+            <p class="mt-2 text-base leading-relaxed text-stone">Turn a new sign-up into a first order.</p>
+          </a>
+        </li>
+        <li class="w-[68vw] max-w-[17rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+          <a href="/work" class="group block">
+            <img src="images/work/tops/wild-top.webp" alt="Campaign email launching a summer range" width="600" height="960" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover object-top rounded-[1rem] shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+            <h3 class="mt-6 text-xl font-semibold text-ink">campaigns</h3>
+            <p class="mt-2 text-base leading-relaxed text-stone">Launches, seasons and sales, planned ahead.</p>
+          </a>
+        </li>
+        <li class="w-[68vw] max-w-[17rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+          <a href="/work" class="group block">
+            <img src="images/work/tops/moonjuice-top.webp" alt="Shipping update email" width="600" height="960" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover object-top rounded-[1rem] shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+            <h3 class="mt-6 text-xl font-semibold text-ink">after they buy</h3>
+            <p class="mt-2 text-base leading-relaxed text-stone">Keep them excited while the parcel is on its way.</p>
+          </a>
+        </li>
+        <li class="w-[68vw] max-w-[17rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+          <a href="/work" class="group block">
+            <img src="images/work/tops/nutandnoggin-top.webp" alt="Email offering lapsed customers a discount" width="600" height="960" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover object-top rounded-[1rem] shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
+            <h3 class="mt-6 text-xl font-semibold text-ink">win them back</h3>
+            <p class="mt-2 text-base leading-relaxed text-stone">Give quiet customers a reason to return.</p>
+          </a>
+        </li>
+    </ul>
+    <div class="mx-auto max-w-[77rem] px-6 md:px-10 mt-8 md:mt-14 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-16">
+      <div>
+        <p class="max-w-2xl text-ink text-base md:text-lg leading-relaxed">Copy, design, set-up, deliverability and A/B testing are all part of it.</p>
+        <p class="mt-1 text-sm text-stone">Emails shown are our own concept designs.</p>
+      </div>
+      <a href="/work" class="group shrink-0 inline-flex items-center gap-2 py-2 text-base font-semibold text-navy">
+        see our work
+        <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
       </a>
-
     </div>
   </section>
 
-  <!-- ========== HOW WE WORK ========== -->
-  <section id="process" class="scroll-mt-8 bg-paper px-6 md:px-10 py-12 md:py-24">
-    <div class="mx-auto max-w-6xl">
-      <div class="mb-6 md:mb-12">
-        <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">built around your brand</h2>
+  <!-- ========== CLIENT RESULT ========== -->
+  <!-- Real client work: the figure must match case-studies/myrtle-works.html -->
+  <section id="client-result" class="grain scroll-mt-8 bg-paper px-6 md:px-10 py-20 md:py-32">
+    <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-2 lg:gap-20 items-center">
+      <img src="images/work/myrtle-hero.webp" alt="Myrtle Works jackets, jeans and a cap hanging on a rail" width="1200" height="960" loading="lazy" decoding="async" class="w-full rounded-[1rem]">
+      <div>
+        <h2 class="font-display text-navy">
+          <span class="block text-7xl md:text-8xl font-semibold leading-none text-blue">53%</span>
+          <span class="block mt-4 text-2xl md:text-3xl leading-snug">of Myrtle Works' black friday revenue came from email</span>
+        </h2>
+        <p class="mt-6 max-w-md text-stone text-base md:text-lg leading-relaxed">It was the menswear brand's first Black Friday, and we built the campaign and flows behind it.</p>
+        <a href="/case-studies/myrtle-works" class="group mt-6 inline-flex items-center gap-2 py-2 text-base font-semibold text-navy">
+          read the case study
+          <span class="text-orange transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
-      <!-- Below md every description is shown (styles.css, script.js), so it's a plain numbered list there -->
-      <ol class="grid gap-3 md:gap-6 sm:grid-cols-2 lg:grid-cols-4 md:items-start">
-        <li class="process-step relative bg-platinum p-4 md:p-8 rounded-[1rem]">
-          <h3>
-            <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-1">
-              <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">1</span>
-              <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">audit</span>
-            </button>
-          </h3>
-          <div id="process-step-1" class="process-step-detail"><div>
-            <p class="pt-1 md:pt-3 pl-12 md:pl-0 text-stone text-sm md:text-base leading-relaxed">We explore your current emails, flows, list and numbers to see what's working and what's being missed.</p>
-          </div></div>
+    </div>
+  </section>
+
+  <!-- ========== CALL TO ACTION + HOW WE WORK ========== -->
+  <section class="flex flex-col gap-20 md:gap-32 px-6 md:px-10 py-20 md:py-32">
+    <!-- The same navy CTA card as work.html and about.html, with its own heading and copy -->
+    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col lg:flex-row lg:justify-between items-center gap-6 md:gap-8 lg:gap-12 px-5 py-7 md:py-14 lg:py-16 lg:px-24 bg-navy rounded-[1rem] md:rounded-[1.5rem] lg:rounded-full shadow-xl overflow-hidden">
+        <div class="relative flex flex-col items-center lg:items-start text-center lg:text-left">
+          <h2 class="font-display text-xl md:text-3xl text-paper">do you know what your emails could be earning?</h2>
+          <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call with us, and we'll tell you what we'd change first.</p>
+        </div>
+        <a href="#contact" class="btn btn-roll relative shrink-0 w-full max-w-xs md:w-auto">
+          <span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span>
+        </a>
+    </div>
+
+    <div id="process" class="scroll-mt-28 mx-auto w-full max-w-6xl">
+      <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">built around your brand</h2>
+      <p class="mt-4 md:mt-6 max-w-xl text-stone text-base md:text-lg leading-relaxed">Four steps, and nothing goes out until you've signed it off.</p>
+      <!-- One thin line behind four dots; phones show just the step names -->
+      <ol class="relative mt-10 md:mt-16 grid grid-cols-4 gap-x-2 md:gap-x-8 before:absolute before:inset-x-0 before:top-[0.3125rem] before:h-0.5 before:bg-silver">
+        <li>
+          <span class="relative block h-3 w-3 rounded-full bg-navy" aria-hidden="true"></span>
+          <h3 class="mt-5 text-sm sm:text-lg md:text-2xl font-semibold text-ink">audit</h3>
+          <p class="hidden md:block mt-2 text-base text-stone">what's working, what isn't</p>
         </li>
-        <li class="process-step relative bg-platinum p-4 md:p-8 rounded-[1rem]">
-          <h3>
-            <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-2">
-              <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">2</span>
-              <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">plan</span>
-            </button>
-          </h3>
-          <div id="process-step-2" class="process-step-detail"><div>
-            <p class="pt-1 md:pt-3 pl-12 md:pl-0 text-stone text-sm md:text-base leading-relaxed">You get a plan tailored to your brand, from a one-off flow build to fully managed email.</p>
-          </div></div>
+        <li>
+          <span class="relative block h-3 w-3 rounded-full bg-navy" aria-hidden="true"></span>
+          <h3 class="mt-5 text-sm sm:text-lg md:text-2xl font-semibold text-ink">plan</h3>
+          <p class="hidden md:block mt-2 text-base text-stone">shaped to your brand</p>
         </li>
-        <li class="process-step relative bg-platinum p-4 md:p-8 rounded-[1rem]">
-          <h3>
-            <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-3">
-              <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">3</span>
-              <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">build</span>
-            </button>
-          </h3>
-          <div id="process-step-3" class="process-step-detail"><div>
-            <p class="pt-1 md:pt-3 pl-12 md:pl-0 text-stone text-sm md:text-base leading-relaxed">We write, design and set everything up. All you need to do is sign off before anything goes out.</p>
-          </div></div>
+        <li>
+          <span class="relative block h-3 w-3 rounded-full bg-navy" aria-hidden="true"></span>
+          <h3 class="mt-5 text-sm sm:text-lg md:text-2xl font-semibold text-ink">build</h3>
+          <p class="hidden md:block mt-2 text-base text-stone">written, designed, set up</p>
         </li>
-        <li class="process-step relative bg-platinum p-4 md:p-8 rounded-[1rem]">
-          <h3>
-            <button type="button" class="process-step-button flex flex-wrap items-center gap-x-4 md:justify-between w-full text-left" aria-expanded="false" aria-controls="process-step-4">
-              <span class="process-step-number flex items-center justify-center h-8 w-8 md:h-12 md:w-12 rounded-full bg-navy text-paper font-display text-lg md:text-xl">4</span>
-              <span class="process-step-toggle hidden md:flex md:order-2 items-center justify-center h-7 w-7 md:h-8 md:w-8 rounded-full border border-silver text-stone text-lg leading-none" aria-hidden="true">+</span>
-              <span class="md:order-3 md:basis-full md:mt-6 text-lg md:text-2xl font-semibold">optimise</span>
-            </button>
-          </h3>
-          <div id="process-step-4" class="process-step-detail"><div>
-            <p class="pt-1 md:pt-3 pl-12 md:pl-0 text-stone text-sm md:text-base leading-relaxed">Then we keep testing, documenting, and refining, so your email channel keeps earning more over time.</p>
-          </div></div>
+        <li>
+          <span class="relative block h-3 w-3 rounded-full bg-navy" aria-hidden="true"></span>
+          <h3 class="mt-5 text-sm sm:text-lg md:text-2xl font-semibold text-ink">optimise</h3>
+          <p class="hidden md:block mt-2 text-base text-stone">tested month after month</p>
         </li>
       </ol>
     </div>
   </section>
 
+  <!-- ========== STATISTIC ========== -->
+  <section id="statistics" class="grain scroll-mt-8 bg-paper px-6 md:px-10 py-20 md:py-32 text-center">
+    <h2 class="font-display text-navy">
+      <span class="block text-7xl md:text-8xl font-semibold leading-none">$36</span>
+      <span class="block mt-4 text-2xl md:text-3xl leading-snug">back for every $1 spent on email</span>
+    </h2>
+    <p class="mt-6 text-sm text-stone">Industry average. Source: <a href="https://www.omnisend.com/blog/email-marketing-roi/" target="_blank" rel="noopener noreferrer" class="underline decoration-stone/40 hover:decoration-ink">Omnisend, 2025</a></p>
+  </section>
+
   <!-- ========== FAQ ========== -->
-  <section id="faq" class="scroll-mt-8 px-6 md:px-10 py-12 md:py-32">
+  <section id="faq" class="scroll-mt-8 px-6 md:px-10 py-20 md:py-32">
     <div class="mx-auto max-w-6xl grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16 items-start">
-      <div>
+      <div class="lg:sticky lg:top-28">
         <h2 class="font-display text-2xl md:text-3xl lg:text-4xl">FAQs</h2>
         <p class="mt-4 md:mt-6 text-stone text-base md:text-lg leading-relaxed max-w-md">
           Some questions commonly asked before getting started. Anything else, just ask on a call.
@@ -359,165 +313,78 @@
         </a>
       </div>
 
-      <div class="flex flex-col gap-4">
-        <details class="group bg-paper rounded-[1rem]">
-          <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="text-base md:text-xl text-ink">How much does it cost?</span>
-            <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+      <div class="faq-list">
+        <details name="faq" class="border-y border-silver">
+          <summary class="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-base md:text-xl text-navy">How much does it cost?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           </summary>
-          <div class="px-6 md:px-8 pb-6 md:pb-8 text-stone text-base leading-relaxed">
+          <div class="faq-answer"><div class="max-w-xl pb-6 md:pb-8 pr-10 text-stone text-base leading-relaxed">
             We don't offer fixed packages, so it depends on what your brand needs. After a free strategy call we'll put together a plan and a price tailored to your brand.
-          </div>
+          </div></div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem]">
-          <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="text-base md:text-xl text-ink">Which email platforms do you work with?</span>
-            <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+        <details name="faq" class="border-b border-silver">
+          <summary class="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-base md:text-xl text-navy">Which email platforms do you work with?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           </summary>
-          <div class="px-6 md:px-8 pb-6 md:pb-8 text-stone text-base leading-relaxed">
+          <div class="faq-answer"><div class="max-w-xl pb-6 md:pb-8 pr-10 text-stone text-base leading-relaxed">
             We currently work with Klaviyo. If you're on a different platform, we can talk about whether we can support it, or help you move to Klaviyo.
-          </div>
+          </div></div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem]">
-          <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="text-base md:text-xl text-ink">Do I have to sign up for the long term?</span>
-            <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+        <details name="faq" class="border-b border-silver">
+          <summary class="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-base md:text-xl text-navy">Do I have to sign up for the long term?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           </summary>
-          <div class="px-6 md:px-8 pb-6 md:pb-8 text-stone text-base leading-relaxed">
+          <div class="faq-answer"><div class="max-w-xl pb-6 md:pb-8 pr-10 text-stone text-base leading-relaxed">
             No. We work on monthly retainers, so you can stop at any time. Some brands just need a one-off flow set-up, others may want us to manage their email long term.
-          </div>
+          </div></div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem]">
-          <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="text-base md:text-xl text-ink">How involved do we need to be?</span>
-            <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+        <details name="faq" class="border-b border-silver">
+          <summary class="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-base md:text-xl text-navy">How involved do we need to be?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           </summary>
-          <div class="px-6 md:px-8 pb-6 md:pb-8 text-stone text-base leading-relaxed">
+          <div class="faq-answer"><div class="max-w-xl pb-6 md:pb-8 pr-10 text-stone text-base leading-relaxed">
             As much or as little as you like. If you want to be hands-off, we handle everything from writing and design to set-up; you just sign off on each email before it goes out.
-          </div>
+          </div></div>
         </details>
 
-        <details class="group bg-paper rounded-[1rem]">
-          <summary class="flex items-center justify-between gap-6 p-4 pl-6 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <span class="text-base md:text-xl text-ink">How soon will we see results?</span>
-            <span class="flex items-center justify-center h-9 w-9 shrink-0 rounded-full bg-navy text-paper text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+        <details name="faq" class="border-b border-silver">
+          <summary class="flex items-center justify-between gap-6 py-5 md:py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="text-base md:text-xl text-navy">How soon will we see results?</span>
+            <svg class="faq-icon h-5 w-5 shrink-0 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           </summary>
-          <div class="px-6 md:px-8 pb-6 md:pb-8 text-stone text-base leading-relaxed">
+          <div class="faq-answer"><div class="max-w-xl pb-6 md:pb-8 pr-10 text-stone text-base leading-relaxed">
             Most can expect noticeable results within 60 days, with continued growth over time as we keep testing and optimising.
             We aim to have a new sign-up pop-up and your first core automations live within the first 14 days.
-          </div>
+          </div></div>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== CALL TO ACTION + STATISTICS ========== -->
-  <section class="flex flex-col gap-16 md:gap-32 px-6 md:px-10 pt-4 pb-12 md:pt-0 md:pb-24">
-    <!-- Call to action: a simplified mid-page version of the CTA card on work.html and about.html (no "who you'll speak to" card; the button uses the hero's .btn-roll label roll) -->
-    <div class="relative cta-glow mx-auto w-full max-w-6xl flex flex-col md:flex-row md:justify-between items-center gap-6 md:gap-12 px-5 py-7 md:py-16 md:px-24 bg-navy rounded-[1rem] md:rounded-full shadow-xl overflow-hidden">
-        <div class="relative flex flex-col items-center md:items-start text-center md:text-left">
-          <h2 class="font-display text-xl md:text-3xl text-paper">do you know what your emails could be earning?</h2>
-          <p class="hidden sm:block text-sm md:text-lg text-paper/80 mt-4 max-w-xl">Book a free call with us, and we'll tell you what we'd change first.</p>
-        </div>
-        <a href="#contact" class="btn btn-roll relative shrink-0 w-full max-w-xs md:w-auto">
-          <span class="btn-roll-text"><span>book a strategy call</span><span aria-hidden="true">book a strategy call</span></span>
-        </a>
-    </div>
-
-    <div id="statistics" class="scroll-mt-8 mx-auto w-full max-w-6xl flex flex-col gap-8 md:gap-12">
-      <!-- Intro in the same format as #services: heading on the left, a short paragraph on the right (below it on phones) -->
-      <div class="flex flex-col gap-4 md:flex-row md:gap-16 md:justify-between md:items-end">
-        <div>
-          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl max-w-md">the numbers behind the emails</h2>
-        </div>
-        <p class="text-stone text-base md:text-lg leading-relaxed max-w-2xl">
-          <span class="sm:hidden">Your customers already said yes to hearing from you. When run properly, email earns more than almost any other channel.</span>
-          <span class="hidden sm:inline">Your customers have already said yes to hearing from you, making email a key channel where you can reach them again with no extra cost.</span>
-        </p>
-      </div>
-      <!-- Phones: compact rows (text left, small chart right, or the chart full width under the text); md+: three equal cards with the charts lined up at the bottom -->
-      <div class="grid gap-3 md:gap-5 md:grid-cols-3">
-        <div class="grid grid-cols-[1fr_auto] gap-x-5 items-center md:flex md:flex-col md:items-stretch p-5 md:p-8 bg-paper rounded-[1rem]">
-          <div class="md:contents">
-            <span class="block font-display font-semibold text-4xl leading-none">$36</span>
-            <span class="block mt-2 text-sm md:text-base leading-snug text-stone">returned for every $1 spent</span>
-          </div>
-          <div class="row-span-2 md:mt-auto md:pt-8 flex justify-center">
-            <div class="return-donut flex h-20 w-20 md:h-36 md:w-36 shrink-0 items-center justify-center rounded-full" role="img" aria-label="36 dollar return for every 1 dollar invested">
-              <div class="flex h-[70%] w-[70%] flex-col items-center justify-center rounded-full bg-paper text-center">
-                <span class="hidden md:block font-display text-2xl">36x</span>
-                <span class="hidden md:block mt-0.5 text-xs uppercase tracking-widest text-stone">ROI</span>
-              </div>
-            </div>
-          </div>
-          <a href="https://www.omnisend.com/blog/email-marketing-roi/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
-        </div>
-        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
-          <span class="font-display font-semibold text-4xl leading-none">$2.87</span>
-          <span class="mt-2 text-sm md:text-base leading-snug text-stone">average revenue per automated email</span>
-          <div class="mt-auto pt-5 md:pt-8 space-y-3 md:space-y-4" role="img" aria-label="Automated emails average 2.87 dollars of revenue each, against 18 cents for scheduled emails">
-            <div>
-              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
-                <span>Scheduled</span>
-                <span>$0.18</span>
-              </div>
-              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
-                <div class="share-bar-fill h-full bg-stone" style="--target: 6%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="mb-1.5 md:mb-2 flex justify-between text-xs uppercase tracking-[0.15em] text-stone">
-                <span>Automated</span>
-                <span>$2.87</span>
-              </div>
-              <div class="h-3 md:h-5 overflow-hidden rounded-sm bg-platinum">
-                <div class="share-bar-fill h-full bg-blue" style="--target: 100%"></div>
-              </div>
-            </div>
-          </div>
-          <a href="https://saasgoodies.com/email-automation-statistics/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">SaasGoodies, 2026</a>
-        </div>
-        <div class="flex flex-col p-5 md:p-8 bg-paper rounded-[1rem]">
-          <span class="font-display font-semibold text-4xl leading-none">37%</span>
-          <span class="mt-2 text-sm md:text-base leading-snug text-stone">of email-driven sales come from just 2% of sends</span>
-          <!-- Waffle charts: each grid is 100 squares, so the filled squares read directly as a percentage. Phones: a small grid with its label beside it -->
-          <div class="mt-auto pt-5 md:pt-8 grid grid-cols-2 gap-5" role="img" aria-label="Of every 100 emails sent, 2 bring in 37 of every 100 dollars of email-driven sales">
-            <div class="flex items-center gap-3 md:block">
-              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 0; --rem: 2"></div>
-              <div>
-                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sends</p>
-                <p class="font-display text-lg leading-tight">2 <span class="font-sans text-xs text-stone">in 100</span></p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 md:block">
-              <div class="waffle w-16 shrink-0 md:w-auto" style="--rows: 3; --rem: 7"></div>
-              <div>
-                <p class="md:mt-3 text-xs uppercase tracking-[0.15em] text-stone">Sales</p>
-                <p class="font-display text-lg leading-tight">37 <span class="font-sans text-xs text-stone">in 100</span></p>
-              </div>
-            </div>
-          </div>
-          <a href="https://www.omnisend.com/2025-ecommerce-marketing-report/" target="_blank" rel="noopener noreferrer" class="mt-3 md:mt-6 text-xs text-stone/30 hover:underline">Omnisend, 2025</a>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- ========== CONTACT ========== -->
-  <section id="contact" class="scroll-mt-8 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 md:px-10 pt-12 md:pt-24 pb-4 md:pb-10 grid gap-6 md:gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12 items-center">
-      <div>
+  <!-- Phones: heading, calendar, then "what happens on the call" (order-last; the wrapper is display: contents
+       there, so its two children are laid out by the section). From md the card sits above the calendar. -->
+  <section id="contact" class="grain scroll-mt-8 bg-paper flex flex-col md:block">
+    <div class="contents md:grid md:mx-auto md:max-w-6xl md:px-10 md:pt-24 md:pb-10 md:gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12 md:items-center">
+      <div class="px-6 pt-20 md:p-0">
         <h2 class="font-display text-2xl md:text-3xl lg:text-4xl text-navy">book a free strategy call with us</h2>
-        <p class="mt-4 md:mt-6 text-stone text-base md:text-lg max-w-xl leading-relaxed">Pick a time below. It's free, and there's no obligation to work with us afterwards.</p>
+        <p class="mt-4 md:mt-6 text-stone text-base md:text-lg max-w-xl leading-relaxed">
+          <span class="md:hidden">Pick a day for a 30-minute phone call. It's free, with no obligation.</span>
+          <span class="hidden md:inline">Pick a time below. It's free, and there's no obligation to work with us afterwards.</span>
+        </p>
         <!-- Phones skip this: the same address is under the booking widget -->
         <p class="hidden md:block mt-12 text-sm text-stone">
           Prefer email? <a href="mailto:jake@fromsendr.com" class="text-ink underline decoration-stone/40 hover:decoration-ink">jake@fromsendr.com</a>
         </p>
       </div>
-      <div class="bg-platinum rounded-[1rem] p-5 md:p-8">
+      <div class="order-last mx-6 mb-12 md:m-0 bg-platinum rounded-[1rem] p-5 md:p-8">
         <p class="text-lg md:text-xl font-semibold text-ink">what happens on the call</p>
         <ol class="mt-4 md:mt-5 space-y-3 md:space-y-4 text-sm text-stone">
           <li class="flex gap-4"><span class="w-3 shrink-0 font-display text-lg leading-6 text-blue">1</span><span>You tell us about your brand and your current email situation.</span></li>
@@ -527,9 +394,15 @@
       </div>
     </div>
 
-    <div id="booking" class="scroll-mt-8 mx-auto max-w-7xl md:px-10 pt-8 md:pt-0 pb-12 md:pb-24">
+    <div id="booking" class="scroll-mt-8 mx-auto w-full max-w-7xl md:px-10 pt-6 md:pt-0 pb-10 md:pb-24">
       <div class="px-6">
         <div class="calendly-inline-widget" data-url="https://calendly.com/fromsendr/30min?background_color=fafaf8&text_color=1c1c1a&primary_color=2d7dd2" data-resize="true" style="min-width:280px;height:700px;"></div>
+        <!-- Phones: hide Calendly's own logo, photo and description so the dates come first. Must run before widget.js. -->
+        <script>
+          if (window.matchMedia("(max-width: 767px)").matches) {
+            document.querySelector(".calendly-inline-widget").dataset.url += "&hide_event_type_details=1";
+          }
+        </script>
         <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         <p class="mt-8 md:mt-0 text-center text-stone text-xs">
           Can't find a time that works? Email <a href="mailto:jake@fromsendr.com" class="text-ink underline decoration-stone/40 hover:decoration-ink">jake@fromsendr.com</a>,
